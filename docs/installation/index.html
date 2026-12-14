@@ -860,41 +860,45 @@
 </code></pre></div>
 <h2 id="install-from-github">Install from GitHub<a aria-label="Permanent link" class="headerlink" href="#install-from-github" title="Permanent link">&para;</a></h2>
 <p>Use the repository to install the latest commit.</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label><label for="__tabbed_1_2">pip</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>git+https://github.com/vexyart/vexy-co-model-catalog
+<div class="tabbed-block"></div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>```bash
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv tool install git+https://github.com/vexyart/vexy-co-model-catalog
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">pip</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/vexyart/vexy-co-model-catalog
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>```bash
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>python -m pip install git+https://github.com/vexyart/vexy-co-model-catalog
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>```
 </code></pre></div>
-</div>
-</div>
-</div>
 <p>Both commands build the package from the latest commit. The version string comes from the nearest git tag, so a build made after <code>v1.0.4</code> reports a version such as <code>1.0.5.dev0+g&lt;commit&gt;</code>.</p>
 <h2 id="install-from-a-local-checkout">Install from a local checkout<a aria-label="Permanent link" class="headerlink" href="#install-from-a-local-checkout" title="Permanent link">&para;</a></h2>
 <p>Use this when you want to change the code or run the tests.</p>
 <ol>
-<li>
-<p>Clone the repository.</p>
+<li>Clone the repository.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-co-model-catalog.git
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-co-model-catalog
 </code></pre></div>
-</li>
-<li>
-<p>Create a virtual environment and install the package in editable mode with the test extras.</p>
+<ol>
+<li>Create a virtual environment and install the package in editable mode with the test extras.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>uv<span class="w"> </span>venv
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[test]"</span>
 </code></pre></div>
-</li>
-<li>
-<p>Check that the command runs.</p>
+<ol>
+<li>Check that the command runs.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>uv<span class="w"> </span>run<span class="w"> </span>vmc<span class="w"> </span>version
 </code></pre></div>
 <p>The first line of the output names the package and its version, for example <code>vexy-co-model-catalog version 1.0.5.dev0+g16e389c9f</code>.</p>
-</li>
-</ol>
 <h2 id="commands-that-get-installed">Commands that get installed<a aria-label="Permanent link" class="headerlink" href="#commands-that-get-installed" title="Permanent link">&para;</a></h2>
 <p>The package installs two console scripts. Both run the same program.</p>
 <table>
@@ -920,36 +924,40 @@
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Older examples</p>
-<p>Earlier versions of the README used <code>vexy-co-model-catalog</code> as the command name. No script with that name is installed; use <code>vmc</code> or <code>vexy-model-catalog</code>.</p>
 </div>
+<p>Earlier versions of the README used <code>vexy-co-model-catalog</code> as the command name. No script with that name is installed; use <code>vmc</code> or <code>vexy-model-catalog</code>.</p>
 <h2 id="verify-the-installation">Verify the installation<a aria-label="Permanent link" class="headerlink" href="#verify-the-installation" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>List the providers. This needs no network access.</p>
+<li>List the providers. This needs no network access.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>vmc<span class="w"> </span>providers
 </code></pre></div>
 <p>The result is a table with 40 rows and the line <code>Total: 40 providers configured</code>.</p>
-</li>
-<li>
-<p>Check the configuration of one provider. This reads environment variables only.</p>
+<ol>
+<li>Check the configuration of one provider. This reads environment variables only.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>vmc<span class="w"> </span>validate<span class="w"> </span>openai
 </code></pre></div>
 <p>The result ends with a <code>Validation Summary</code> block that counts valid and invalid providers.</p>
-</li>
-</ol>
 <h2 id="uninstall">Uninstall<a aria-label="Permanent link" class="headerlink" href="#uninstall" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">uv</label><label for="__tabbed_2_2">pip</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:1"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">uv</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>uninstall<span class="w"> </span>vexy-co-model-catalog
+<div class="tabbed-block"></div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>```bash
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>uv tool uninstall vexy-co-model-catalog
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:1"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">pip</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>uninstall<span class="w"> </span>vexy-co-model-catalog
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>```bash
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>python -m pip uninstall vexy-co-model-catalog
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>```
 </code></pre></div>
-</div>
-</div>
-</div>
 <p>Uninstalling does not remove files the tool wrote into your working directories (<code>config/</code>, <code>models/</code>, <code>analytics/</code>, <code>performance/</code>, <code>.cache/vexy_model_catalog/</code>). Delete those by hand if you no longer need them. <a href="../configuration/">Configuration</a> lists what each one holds.</p>
 
 

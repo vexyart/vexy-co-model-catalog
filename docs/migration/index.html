@@ -918,36 +918,34 @@
 </ul>
 <h3 id="steps">Steps<a aria-label="Permanent link" class="headerlink" href="#steps" title="Permanent link">&para;</a></h3>
 <ol>
-<li>
-<p>Change to the directory that holds your old <code>models_*.json</code> files.</p>
+<li>Change to the directory that holds your old <code>models_*.json</code> files.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">cd</span><span class="w"> </span>~/models
 </code></pre></div>
-</li>
-<li>
-<p>Optional: run the migration assistant. It needs a source checkout of the repository, because the assistant script is not part of the installed package.</p>
+<ol>
+<li>Optional: run the migration assistant. It needs a source checkout of the repository, because the assistant script is not part of the installed package.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>/path/to/vexy-co-model-catalog/scripts/migrate_from_dump_models.py
 </code></pre></div>
 <p>The assistant looks for <code>models_*.json</code>, <code>models_*.txt</code> and <code>models_*.toml</code> in <code>.</code>, <code>models</code>, <code>../models</code> and <code>~/models</code>. It prints how many providers and models it found, which of nine common key variables are set, and a suggested <code>fetch</code> command. It changes no files.</p>
-</li>
-<li>
-<p>Fetch fresh catalogs.</p>
+<ol>
+<li>Fetch fresh catalogs.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>vmc<span class="w"> </span>fetch
 </code></pre></div>
-</li>
-<li>
-<p>Compare the new files with the old ones. Because the new files are sorted, sort the old ones the same way before you diff, or compare the TXT lists only:</p>
+<ol>
+<li>Compare the new files with the old ones. Because the new files are sorted, sort the old ones the same way before you diff, or compare the TXT lists only:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>diff<span class="w"> </span>&lt;<span class="o">(</span>sort<span class="w"> </span>models_openai.txt<span class="o">)</span><span class="w"> </span>&lt;<span class="o">(</span>sort<span class="w"> </span>config/txt/models_openai.txt<span class="o">)</span>
 </code></pre></div>
-</li>
-<li>
-<p>Point your other tools at the new files. If they need the files flat in one directory, create links there:</p>
+<ol>
+<li>Point your other tools at the new files. If they need the files flat in one directory, create links there:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vmc<span class="w"> </span>link<span class="w"> </span>--target_dir<span class="o">=</span>.
 </code></pre></div>
 <p>This links <code>./models_&lt;provider&gt;.json</code> and <code>./models_&lt;provider&gt;.txt</code> to the files in <code>config/</code>. Existing files with those names are replaced by the links, so keep a copy of the old files first if you still need them.</p>
-</li>
-<li>
-<p>When the new files are in use, archive <code>dump_models.py</code> and the old <code>failed_models.json</code>.</p>
-</li>
+<ol>
+<li>When the new files are in use, archive <code>dump_models.py</code> and the old <code>failed_models.json</code>.</li>
 </ol>
 <h2 id="the-migrate-command">The <code>migrate</code> command<a aria-label="Permanent link" class="headerlink" href="#the-migrate-command" title="Permanent link">&para;</a></h2>
 <p><code>vmc migrate</code> runs the same assistant script. It looks for the script relative to the installed package, which only works when you run from a source checkout; an installed copy prints <code>Migration script not found</code>. The <code>--search_paths</code> argument is passed to the script as the <code>SEARCH_PATHS</code> variable, but the script does not read it in this version, so it always searches the four default locations listed above.</p>

@@ -949,19 +949,17 @@
 </table>
 <h2 id="set-up-an-environment">Set up an environment<a aria-label="Permanent link" class="headerlink" href="#set-up-an-environment" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository and enter it.</p>
+<li>Clone the repository and enter it.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-co-model-catalog.git
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-co-model-catalog
 </code></pre></div>
-</li>
-<li>
-<p>Create a virtual environment and install the package with the test and development extras.</p>
+<ol>
+<li>Create a virtual environment and install the package with the test and development extras.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>venv
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev,test]"</span>
 </code></pre></div>
-</li>
-</ol>
 <h2 id="run-the-tests">Run the tests<a aria-label="Permanent link" class="headerlink" href="#run-the-tests" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>-n<span class="w"> </span>auto
 </code></pre></div>
@@ -995,15 +993,19 @@
 <p>The build runs in strict mode, so a broken link or a page missing from the navigation stops it. The <code>Docs</code> workflow (<code>.github/workflows/docs.yml</code>) rebuilds <code>docs/</code> on every push to <code>main</code> that touches <code>src_docs/</code> and commits the result.</p>
 <h2 id="release">Release<a aria-label="Permanent link" class="headerlink" href="#release" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Run the relevant tests and <code>./build.sh</code> to check the docs, wheel and source archive.</li>
-<li>Push the release changes to the default branch.</li>
+<li>
+<p>Run the relevant tests and <code>./build.sh</code> to check the docs, wheel and source archive.</p>
+</li>
+<li>
+<p>Push the release changes to the default branch.</p>
+</li>
 <li>
 <p>With <code>gh</code> authenticated, dispatch the Release workflow:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>./publish.sh<span class="w">           </span><span class="c1"># next patch tag</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>./publish.sh<span class="w"> </span>v1.4.0<span class="w">    </span><span class="c1"># explicit tag</span>
 </code></pre></div>
-</li>
-</ol>
 <p>The script dispatches <code>.github/workflows/release.yml</code> on the remote default branch. The workflow creates the requested tag there if needed, builds from the tag, attaches the distributions to a GitHub release and publishes them to PyPI using Trusted Publishing (OIDC). Pushing a <code>vMAJOR.MINOR.PATCH</code> tag also triggers the workflow.</p>
 <p>The PyPI project needs a Trusted Publisher for <code>vexyart/vexy-co-model-catalog</code>, workflow <code>release.yml</code> and environment <code>pypi</code>. <a href="https://docs.pypi.org/trusted-publishers/adding-a-publisher/">PyPI setup instructions</a></p>
 

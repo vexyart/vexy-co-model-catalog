@@ -960,9 +960,13 @@
 <h2 id="a-clean-setup-for-scheduled-runs">A clean setup for scheduled runs<a aria-label="Permanent link" class="headerlink" href="#a-clean-setup-for-scheduled-runs" title="Permanent link">&para;</a></h2>
 <p>To refresh catalogs on a schedule without collecting analytics or performance data:</p>
 <ol>
-<li>Pick a directory for the catalogs, for example <code>~/model-catalog</code>.</li>
+<li>
+<p>Pick a directory for the catalogs, for example <code>~/model-catalog</code>.</p>
+</li>
 <li>
 <p>Create a script <code>~/model-catalog/refresh.sh</code>:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="ch">#!/usr/bin/env bash</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">cd</span><span class="w"> </span>~/model-catalog
@@ -970,11 +974,13 @@
 <a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">export</span><span class="w"> </span><span class="nv">VEXY_PERFORMANCE_ENABLED</span><span class="o">=</span><span class="nb">false</span>
 <a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>vmc<span class="w"> </span>fetch<span class="w"> </span>--force<span class="w"> </span>--only_successful
 </code></pre></div>
-</li>
+<ol>
 <li>
 <p>Make it executable with <code>chmod +x ~/model-catalog/refresh.sh</code>.</p>
 </li>
-<li>Add it to <code>cron</code> or another scheduler.</li>
+<li>
+<p>Add it to <code>cron</code> or another scheduler.</p>
+</li>
 </ol>
 <p>The script needs the API keys in its environment. <code>cron</code> does not read your interactive shell profile, so export the keys in the script or in a file the script sources.</p>
 <p><code>--only_successful</code> skips providers that failed last time. Run <code>vmc clean --failed</code> now and then so those providers get another try.</p>

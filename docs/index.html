@@ -810,11 +810,9 @@
 <li>Looks up the provider in its built-in table of 40 providers. The table holds the provider type, the API key variable and the variable that holds the base URL.</li>
 <li>Sends one <code>GET</code> request to <code>&lt;base URL&gt;/models</code> with the right authentication header (<code>Authorization: Bearer …</code> for OpenAI-compatible APIs, <code>x-api-key</code> for Anthropic).</li>
 <li>Sorts the response by model ID.</li>
-<li>Writes two files into the current directory:<ul>
+<li>Writes two files into the current directory:</li>
 <li><code>config/json/models_openai.json</code> — the full response, sorted.</li>
 <li><code>config/txt/models_openai.txt</code> — one model ID per line.</li>
-</ul>
-</li>
 <li>Records the result in <code>models/extra/failed_providers.json</code>, so a later run can skip providers that are failing.</li>
 </ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-..."</span>

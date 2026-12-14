@@ -1207,15 +1207,17 @@
 </table>
 <div class="admonition note">
 <p class="admonition-title">atlascloud has no default base URL</p>
-<p>In the default URL table, the <code>atlascloud</code> entry is keyed <code>ATLASCLOUD_API_KEY</code> instead of <code>ATLASCLOUD_API_OPENAI</code>. As a result the package sets no default for <code>ATLASCLOUD_API_OPENAI</code>, and it also writes the URL into <code>ATLASCLOUD_API_KEY</code> when that variable is not already set. Set both variables yourself to use this provider:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ATLASCLOUD_API_KEY</span><span class="o">=</span><span class="s2">"..."</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">export</span><span class="w"> </span><span class="nv">ATLASCLOUD_API_OPENAI</span><span class="o">=</span><span class="s2">"https://api.atlascloud.ai/v1"</span>
-</code></pre></div>
 </div>
+<p>In the default URL table, the <code>atlascloud</code> entry is keyed <code>ATLASCLOUD_API_KEY</code> instead of <code>ATLASCLOUD_API_OPENAI</code>. As a result the package sets no default for <code>ATLASCLOUD_API_OPENAI</code>, and it also writes the URL into <code>ATLASCLOUD_API_KEY</code> when that variable is not already set. Set both variables yourself to use this provider:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>```bash
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>export ATLASCLOUD_API_KEY="..."
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>export ATLASCLOUD_API_OPENAI="https://api.atlascloud.ai/v1"
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>```
+</code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">lmstudio points at a local host name</p>
-<p>The default for <code>lmstudio</code> is <code>http://othello.local:1234/v1</code>, a machine on the author's network. Plain <code>http://</code> is only accepted for <code>localhost</code> and <code>127.0.0.1</code>, so the default is rejected by the URL check. Set <code>LMSTUDIO_API_OPENAI</code> to your own server, for example <code>http://localhost:1234/v1</code>.</p>
 </div>
+<p>The default for <code>lmstudio</code> is <code>http://othello.local:1234/v1</code>, a machine on the author's network. Plain <code>http://</code> is only accepted for <code>localhost</code> and <code>127.0.0.1</code>, so the default is rejected by the URL check. Set <code>LMSTUDIO_API_OPENAI</code> to your own server, for example <code>http://localhost:1234/v1</code>.</p>
 <h2 id="providers-with-special-handling">Providers with special handling<a aria-label="Permanent link" class="headerlink" href="#providers-with-special-handling" title="Permanent link">&para;</a></h2>
 <dl>
 <dt><code>litellm</code></dt>

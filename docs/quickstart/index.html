@@ -982,8 +982,8 @@
 <a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>./models/extra/failed_providers.json
 </code></pre></div>
 <ul>
-<li>
-<p><code>config/json/models_litellm.json</code> holds the downloaded data. For <code>litellm</code> it is an object keyed by model ID, sorted by key:</p>
+<li><code>config/json/models_litellm.json</code> holds the downloaded data. For <code>litellm</code> it is an object keyed by model ID, sorted by key:</li>
+</ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">"1024-x-1024/50-steps/bedrock/amazon.nova-canvas-v1:0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nt">"deprecation_date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-09-30"</span><span class="p">,</span>
@@ -993,11 +993,13 @@
 <a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">    </span><span class="nt">"output_cost_per_image"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.06</span>
 <a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="p">},</span>
 </code></pre></div>
-</li>
+<ul>
 <li>
 <p><code>config/txt/models_litellm.txt</code> holds one model ID per line, in the same order.</p>
 </li>
-<li><code>models/extra/failed_providers.json</code> records that <code>litellm</code> succeeded. A later <code>--only_successful</code> run uses it to skip providers that failed.</li>
+<li>
+<p><code>models/extra/failed_providers.json</code> records that <code>litellm</code> succeeded. A later <code>--only_successful</code> run uses it to skip providers that failed.</p>
+</li>
 </ul>
 <p>The tool also creates <code>analytics/</code>, <code>performance/</code> and <code>.cache/vexy_model_catalog/</code> in the working directory. <a href="../configuration/">Configuration</a> explains each and how to turn the first two off.</p>
 <h2 id="6-run-the-fetch-again">6. Run the fetch again<a aria-label="Permanent link" class="headerlink" href="#6-run-the-fetch-again" title="Permanent link">&para;</a></h2>
@@ -1024,14 +1026,18 @@
 <p>Use <code>--target_dir</code> to pick another directory and <code>--copy_files</code> to copy instead of linking. See <a href="../cli/#link">CLI reference</a>.</p>
 <h2 id="8-fetch-a-provider-that-needs-a-key">8. Fetch a provider that needs a key<a aria-label="Permanent link" class="headerlink" href="#8-fetch-a-provider-that-needs-a-key" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Find the key variable in <a href="../providers/">Providers</a>. For Groq it is <code>GROQ_API_KEY</code>.</li>
 <li>
-<p>Export the key.</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GROQ_API_KEY</span><span class="o">=</span><span class="s2">"..."</span>
-</code></pre></div>
+<p>Find the key variable in <a href="../providers/">Providers</a>. For Groq it is <code>GROQ_API_KEY</code>.</p>
 </li>
 <li>
-<p>Fetch.</p>
+<p>Export the key.</p>
+</li>
+</ol>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">GROQ_API_KEY</span><span class="o">=</span><span class="s2">"..."</span>
+</code></pre></div>
+<ol>
+<li>Fetch.</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>vmc<span class="w"> </span>fetch<span class="w"> </span>groq
 </code></pre></div>
 <p>If the key is missing, the validation step stops the provider before any request is sent:</p>
@@ -1040,8 +1046,6 @@
 <a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>...
 <a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>No valid providers remaining after validation. Please fix configuration issues.
 </code></pre></div>
-</li>
-</ol>
 <h2 id="9-fetch-several-providers-at-once">9. Fetch several providers at once<a aria-label="Permanent link" class="headerlink" href="#9-fetch-several-providers-at-once" title="Permanent link">&para;</a></h2>
 <p>Pass the names as one comma-separated string. Because of how the command-line parser reads commas, wrap the list in two sets of quotes:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>vmc<span class="w"> </span>fetch<span class="w"> </span>--providers<span class="o">=</span><span class="s1">'"openai,groq,mistral"'</span>
