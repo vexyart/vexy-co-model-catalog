@@ -172,7 +172,9 @@ class CircuitBreaker:
 class EnhancedRetryHandler:
     """Comprehensive retry handler with circuit breaker and advanced error recovery."""
 
-    def __init__(self, retry_config: RetryConfig | None = None, circuit_config: CircuitBreakerConfig | None = None) -> None:
+    def __init__(
+        self, retry_config: RetryConfig | None = None, circuit_config: CircuitBreakerConfig | None = None
+    ) -> None:
         """Initialize retry handler with configuration."""
         self.retry_config = retry_config or RetryConfig()
         self.circuit_config = circuit_config or CircuitBreakerConfig()

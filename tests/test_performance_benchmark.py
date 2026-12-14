@@ -17,13 +17,13 @@ from rich.console import Console
 sys.path.append(str(Path(__file__).parent.parent / "scripts"))
 from performance_benchmark import (
     BenchmarkResult,
-    PerformanceBenchmark, 
+    PerformanceBenchmark,
     PerformanceReport,
     CACHE_ACCESS_MAX_MS,
     CACHE_WRITE_MAX_MS,
     CLI_STARTUP_MAX_MS,
     MEMORY_GROWTH_MAX_MB,
-    MIN_CACHE_HIT_RATE
+    MIN_CACHE_HIT_RATE,
 )
 
 
@@ -39,6 +39,7 @@ def test_performance_benchmark_imports():
     except NameError:
         pytest.fail("Failed to import performance benchmark components")
 
+
 def test_benchmark_result_creation():
     """Test that BenchmarkResult objects can be created properly."""
 
@@ -47,7 +48,7 @@ def test_benchmark_result_creation():
         duration_ms=85.0,
         memory_mb=12.5,
         success=True,
-        details={"operations": 100, "hit_rate": 95.0}
+        details={"operations": 100, "hit_rate": 95.0},
     )
 
     assert result.name == "test_cache_access"
@@ -55,6 +56,7 @@ def test_benchmark_result_creation():
     assert result.memory_mb == 12.5
     assert result.success is True
     assert result.details["operations"] == 100
+
 
 def test_performance_report_creation():
     """Test that PerformanceReport objects work correctly."""
@@ -69,15 +71,17 @@ def test_performance_report_creation():
     assert report.cache_performance[0].name == "cache_test"
     assert report.overall_status == "UNKNOWN"  # Before analysis
 
+
 def test_benchmark_thresholds():
     """Test that performance thresholds are properly defined."""
 
     # Verify thresholds are reasonable
     assert CACHE_ACCESS_MAX_MS == 100  # Sub-100ms requirement
-    assert CACHE_WRITE_MAX_MS == 50    # Write operations should be fast
+    assert CACHE_WRITE_MAX_MS == 50  # Write operations should be fast
     assert CLI_STARTUP_MAX_MS == 2000  # 2 second startup is reasonable
     assert MEMORY_GROWTH_MAX_MB == 50  # 50MB growth limit
-    assert MIN_CACHE_HIT_RATE == 75    # 75% minimum hit rate
+    assert MIN_CACHE_HIT_RATE == 75  # 75% minimum hit rate
+
 
 @pytest.mark.slow
 def test_benchmark_execution():
@@ -99,6 +103,7 @@ def test_benchmark_execution():
     except Exception as e:
         pytest.fail(f"Benchmark execution failed: {e}")
 
+
 def test_performance_gates_script_exists():
     """Test that the performance gates script exists and is executable."""
     script_path = Path(__file__).parent.parent / "scripts" / "run_performance_gates.sh"
@@ -107,9 +112,10 @@ def test_performance_gates_script_exists():
     assert script_path.is_file(), "Performance gates script is not a file"
 
     # Check if script has executable permissions (on Unix systems)
-    if hasattr(stat, 'S_IEXEC'):
+    if hasattr(stat, "S_IEXEC"):
         file_stat = script_path.stat()
         assert file_stat.st_mode & stat.S_IEXEC, "Script is not executable"
+
 
 def test_github_workflow_exists():
     """Test that GitHub Actions workflow exists."""

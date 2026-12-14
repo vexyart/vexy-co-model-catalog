@@ -125,7 +125,7 @@ class StorageManager:
 
         except OSError as e:
             # Enhanced file I/O error context with recovery guidance
-            error_code = getattr(e, 'errno', 'unknown')
+            error_code = getattr(e, "errno", "unknown")
 
             if error_code == ENOSPC:  # No space left on device
                 msg = (
@@ -336,7 +336,7 @@ class StorageManager:
             return json.loads(file_path.read_text(encoding="utf-8"))
         except OSError as e:
             # Enhanced file read error context with recovery guidance
-            error_code = getattr(e, 'errno', 'unknown')
+            error_code = getattr(e, "errno", "unknown")
 
             if error_code == ENOENT:  # File not found
                 msg = (
@@ -381,7 +381,7 @@ class StorageManager:
             return yaml.safe_load(file_path.read_text(encoding="utf-8"))
         except OSError as e:
             # Enhanced file read error context with recovery guidance
-            error_code = getattr(e, 'errno', 'unknown')
+            error_code = getattr(e, "errno", "unknown")
 
             if error_code == ENOENT:  # File not found
                 msg = (
@@ -422,7 +422,7 @@ class StorageManager:
             return tomllib.loads(file_path.read_text(encoding="utf-8"))
         except OSError as e:
             # Enhanced file read error context with recovery guidance
-            error_code = getattr(e, 'errno', 'unknown')
+            error_code = getattr(e, "errno", "unknown")
 
             if error_code == ENOENT:  # File not found
                 msg = (

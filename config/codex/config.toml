@@ -11,19 +11,13 @@ project_doc_max_bytes = 32768
 [sandbox]
 mode = "workspace-write"
 network_access = true
-writable_roots = [
-  "/tmp",
-]
+writable_roots = ["/tmp"]
 
 [sandbox_workspace_write]
 network_access = true
 
 [shell_environment_policy]
-exclude = [
-  "AWS_*",
-  "AZURE_*",
-  "GOOGLE_*",
-]
+exclude = ["AWS_*", "AZURE_*", "GOOGLE_*"]
 ignore_default_excludes = false
 include_only = []
 inherit = "core"
@@ -5053,4 +5047,3 @@ approval_policy = "never"
 model = "text-embedding-qwen3-embedding-8b"
 model_provider = "lmstudio"
 model_reasoning_effort = "high"
-

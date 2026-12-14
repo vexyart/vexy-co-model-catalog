@@ -77,9 +77,7 @@ class TestMetricCollector(unittest.TestCase):
 
         # Test time range filtering
         start_time = now + timedelta(minutes=1)  # Future time, should return empty
-        filtered_metrics = self.collector.get_metrics(
-            "test_metric", MetricType.COUNTER, start_time=start_time
-        )
+        filtered_metrics = self.collector.get_metrics("test_metric", MetricType.COUNTER, start_time=start_time)
         assert len(filtered_metrics) == 0
 
     def test_metric_statistics(self):
@@ -120,13 +118,7 @@ class TestMetricCollector(unittest.TestCase):
         labels = {"service": "api", "endpoint": "/users"}
         metadata = {"server": "web-01", "region": "us-east"}
 
-        self.collector.record_metric(
-            "request_count",
-            1,
-            MetricType.COUNTER,
-            labels=labels,
-            metadata=metadata
-        )
+        self.collector.record_metric("request_count", 1, MetricType.COUNTER, labels=labels, metadata=metadata)
 
         metrics = self.collector.get_metrics("request_count", MetricType.COUNTER)
         assert len(metrics) == 1
@@ -153,7 +145,7 @@ class TestAlertManager(unittest.TestCase):
             level=AlertLevel.WARNING,
             title="High Memory Usage",
             message_template="Memory usage is too high",
-            cooldown_minutes=5
+            cooldown_minutes=5,
         )
 
         assert len(self.alert_manager.alert_rules) == 1
@@ -167,7 +159,7 @@ class TestAlertManager(unittest.TestCase):
             level=AlertLevel.CRITICAL,
             title="Test Alert",
             message_template="This is a test alert",
-            cooldown_minutes=1
+            cooldown_minutes=1,
         )
 
         # Evaluate alerts
@@ -187,7 +179,7 @@ class TestAlertManager(unittest.TestCase):
             level=AlertLevel.INFO,
             title="Cooldown Test",
             message_template="Testing cooldown",
-            cooldown_minutes=0.01  # Very short cooldown (0.6 seconds)
+            cooldown_minutes=0.01,  # Very short cooldown (0.6 seconds)
         )
 
         # First evaluation should trigger alert
@@ -207,10 +199,7 @@ class TestAlertManager(unittest.TestCase):
         """Test getting active alerts."""
         # Create alert manually
         self.alert_manager._create_alert(
-            level=AlertLevel.WARNING,
-            title="Test Alert 1",
-            message="Active alert",
-            source="test"
+            level=AlertLevel.WARNING, title="Test Alert 1", message="Active alert", source="test"
         )
 
         active_alerts = self.alert_manager.get_active_alerts()
@@ -219,10 +208,7 @@ class TestAlertManager(unittest.TestCase):
     def test_resolve_alert(self):
         """Test resolving alerts."""
         alert = self.alert_manager._create_alert(
-            level=AlertLevel.INFO,
-            title="Test Alert",
-            message="To be resolved",
-            source="test"
+            level=AlertLevel.INFO, title="Test Alert", message="To be resolved", source="test"
         )
 
         assert not alert.resolved
@@ -283,9 +269,7 @@ class TestDashboard(unittest.TestCase):
         assert health["status"] == "healthy"
 
         # Add critical alert
-        self.alert_manager._create_alert(
-            AlertLevel.CRITICAL, "Critical Issue", "Test", "test"
-        )
+        self.alert_manager._create_alert(AlertLevel.CRITICAL, "Critical Issue", "Test", "test")
 
         # Should now show critical status
         health = self.dashboard._get_system_health_overview()
@@ -295,9 +279,7 @@ class TestDashboard(unittest.TestCase):
         """Test text dashboard generation for CLI display."""
         # Add some test metrics and alerts
         self.metric_collector.record_metric("command_duration", 1.5, MetricType.TIMER)
-        self.alert_manager._create_alert(
-            AlertLevel.WARNING, "Test Warning", "Test message", "test"
-        )
+        self.alert_manager._create_alert(AlertLevel.WARNING, "Test Warning", "Test message", "test")
 
         text_dashboard = self.dashboard.generate_text_dashboard()
 
@@ -334,6 +316,7 @@ class TestMonitoringSystem(unittest.TestCase):
         """Clean up test environment."""
         self.monitoring_system.stop_monitoring()
         import shutil
+
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
     def test_initialization(self):
@@ -370,14 +353,10 @@ class TestMonitoringSystem(unittest.TestCase):
         self.monitoring_system.record_command_metric("test_command", 1.5, True)
 
         # Check that metrics were recorded
-        duration = self.monitoring_system.metric_collector.get_latest_value(
-            "command_duration", MetricType.TIMER
-        )
+        duration = self.monitoring_system.metric_collector.get_latest_value("command_duration", MetricType.TIMER)
         assert duration == 1.5
 
-        count = self.monitoring_system.metric_collector.get_latest_value(
-            "command_count", MetricType.COUNTER
-        )
+        count = self.monitoring_system.metric_collector.get_latest_value("command_count", MetricType.COUNTER)
         assert count == 1
 
     def test_export_metrics(self):
@@ -398,7 +377,7 @@ class TestMonitoringSystem(unittest.TestCase):
         assert "metrics" in export_data
         assert "alerts" in export_data
 
-    @patch('vexy_co_model_catalog.core.monitoring.psutil')
+    @patch("vexy_co_model_catalog.core.monitoring.psutil")
     def test_system_metrics_collection(self, mock_psutil):
         """Test automatic system metrics collection."""
         # Mock psutil for testing
@@ -440,6 +419,7 @@ class TestMonitoringIntegration(unittest.TestCase):
         """Clean up integration test environment."""
         shutdown_monitoring()
         import shutil
+
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
     def test_global_monitoring_system(self):
@@ -510,7 +490,7 @@ class TestMonitoringIntegration(unittest.TestCase):
             level=AlertLevel.INFO,
             title="Load Test Alert",
             message_template="Metrics under load",
-            cooldown_minutes=0.01
+            cooldown_minutes=0.01,
         )
 
         # Generate metrics rapidly
@@ -536,6 +516,7 @@ class TestMonitoringCLI(unittest.TestCase):
         """Clean up CLI test environment."""
         shutdown_monitoring()
         import shutil
+
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
     def test_dashboard_generation(self):
@@ -544,9 +525,7 @@ class TestMonitoringCLI(unittest.TestCase):
 
         # Add test data
         system.record_command_metric("cli_test", 1.0, True)
-        system.alert_manager._create_alert(
-            AlertLevel.WARNING, "CLI Test Alert", "Test message", "cli_test"
-        )
+        system.alert_manager._create_alert(AlertLevel.WARNING, "CLI Test Alert", "Test message", "cli_test")
 
         # Generate dashboard
         dashboard_text = system.get_text_dashboard()
@@ -580,12 +559,8 @@ class TestMonitoringCLI(unittest.TestCase):
         system = get_monitoring_system(self.temp_dir)
 
         # Create test alerts
-        system.alert_manager._create_alert(
-            AlertLevel.CRITICAL, "Critical Test", "Critical message", "test"
-        )
-        system.alert_manager._create_alert(
-            AlertLevel.WARNING, "Warning Test", "Warning message", "test"
-        )
+        system.alert_manager._create_alert(AlertLevel.CRITICAL, "Critical Test", "Critical message", "test")
+        system.alert_manager._create_alert(AlertLevel.WARNING, "Warning Test", "Warning message", "test")
 
         # Get alert summary
         summary = system.alert_manager.get_alert_summary()

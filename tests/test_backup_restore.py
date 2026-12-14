@@ -242,6 +242,7 @@ class TestConfigRestoreValidation:
 
         # Modify original config
         import copy
+
         modified_config = copy.deepcopy(original_config)
         modified_config["default_model"] = "gpt-3.5-turbo"
         modified_config["temperature"] = 0.9

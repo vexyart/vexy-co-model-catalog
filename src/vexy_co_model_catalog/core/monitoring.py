@@ -25,6 +25,7 @@ if TYPE_CHECKING:
 
 class AlertLevel(Enum):
     """Alert severity levels for monitoring system."""
+
     INFO = "info"
     WARNING = "warning"
     CRITICAL = "critical"
@@ -33,23 +34,25 @@ class AlertLevel(Enum):
 
 class MetricType(Enum):
     """Types of metrics that can be collected."""
-    COUNTER = "counter"           # Ever-increasing value
-    GAUGE = "gauge"              # Point-in-time value
-    HISTOGRAM = "histogram"      # Distribution of values
-    TIMER = "timer"              # Duration measurements
-    RATE = "rate"                # Events per time unit
+
+    COUNTER = "counter"  # Ever-increasing value
+    GAUGE = "gauge"  # Point-in-time value
+    HISTOGRAM = "histogram"  # Distribution of values
+    TIMER = "timer"  # Duration measurements
+    RATE = "rate"  # Events per time unit
 
 
 # Monitoring thresholds and constants
-ALERT_THRESHOLD_WARNING_COUNT = 5       # Number of active alerts to trigger warning status
-MEMORY_USAGE_WARNING_MB = 500           # Memory usage threshold in MB for warning
-ERROR_RATE_CRITICAL_THRESHOLD = 0.1     # Error rate threshold (10%) for critical alert
-RESPONSE_TIME_WARNING_SECONDS = 5.0     # Response time threshold in seconds for warning
+ALERT_THRESHOLD_WARNING_COUNT = 5  # Number of active alerts to trigger warning status
+MEMORY_USAGE_WARNING_MB = 500  # Memory usage threshold in MB for warning
+ERROR_RATE_CRITICAL_THRESHOLD = 0.1  # Error rate threshold (10%) for critical alert
+RESPONSE_TIME_WARNING_SECONDS = 5.0  # Response time threshold in seconds for warning
 
 
 @dataclass
 class MetricPoint:
     """Single metric data point."""
+
     timestamp: datetime
     value: float
     labels: dict[str, str] = field(default_factory=dict)
@@ -68,6 +71,7 @@ class MetricPoint:
 @dataclass
 class Alert:
     """Monitoring alert with metadata."""
+
     id: str
     level: AlertLevel
     title: str
@@ -117,14 +121,11 @@ class MetricCollector:
         value: float,
         metric_type: MetricType,
         labels: dict[str, str] | None = None,
-        metadata: dict[str, Any] | None = None
+        metadata: dict[str, Any] | None = None,
     ) -> None:
         """Record a metric data point."""
         point = MetricPoint(
-            timestamp=datetime.now(timezone.utc),
-            value=value,
-            labels=labels or {},
-            metadata=metadata or {}
+            timestamp=datetime.now(timezone.utc), value=value, labels=labels or {}, metadata=metadata or {}
         )
 
         with self._lock:
@@ -141,11 +142,7 @@ class MetricCollector:
             metric_queue.popleft()
 
     def get_metrics(
-        self,
-        name: str,
-        metric_type: MetricType,
-        start_time: datetime | None = None,
-        end_time: datetime | None = None
+        self, name: str, metric_type: MetricType, start_time: datetime | None = None, end_time: datetime | None = None
     ) -> list[MetricPoint]:
         """Get metrics for a specific name and type within time range."""
         with self._lock:
@@ -177,12 +174,7 @@ class MetricCollector:
         points = self.get_metrics(name, metric_type)
         return points[-1].value if points else None
 
-    def get_metric_statistics(
-        self,
-        name: str,
-        metric_type: MetricType,
-        minutes: int = 60
-    ) -> dict[str, float]:
+    def get_metric_statistics(self, name: str, metric_type: MetricType, minutes: int = 60) -> dict[str, float]:
         """Get statistical summary for a metric over the last N minutes."""
         end_time = datetime.now(timezone.utc)
         start_time = end_time - timedelta(minutes=minutes)
@@ -233,7 +225,7 @@ class AlertManager:
         level: AlertLevel,
         title: str,
         message_template: str,
-        cooldown_minutes: int = 15
+        cooldown_minutes: int = 15,
     ) -> None:
         """Add an alert rule that will be evaluated periodically."""
         rule = {
@@ -263,10 +255,7 @@ class AlertManager:
             try:
                 if rule["condition"](metric_collector):
                     alert = self._create_alert(
-                        level=rule["level"],
-                        title=rule["title"],
-                        message=rule["message_template"],
-                        source=rule["name"]
+                        level=rule["level"], title=rule["title"], message=rule["message_template"], source=rule["name"]
                     )
                     new_alerts.append(alert)
                     rule["last_triggered"] = current_time
@@ -276,12 +265,7 @@ class AlertManager:
         return new_alerts
 
     def _create_alert(
-        self,
-        level: AlertLevel,
-        title: str,
-        message: str,
-        source: str,
-        metadata: dict | None = None
+        self, level: AlertLevel, title: str, message: str, source: str, metadata: dict | None = None
     ) -> Alert:
         """Create a new alert."""
         with self._lock:
@@ -295,7 +279,7 @@ class AlertManager:
                 message=message,
                 timestamp=datetime.now(timezone.utc),
                 source=source,
-                metadata=metadata or {}
+                metadata=metadata or {},
             )
 
             self.alerts[alert_id] = alert
@@ -482,24 +466,30 @@ class Dashboard:
             lines.append(f"   {trend_icon} {metric_name}: {trend_data['trend']} ({trend_data['change_percent']:+.1f}%)")
 
         if dashboard_data["alerts"]["active_alerts"] > 0:
-            lines.extend([
-                "",
-                "🚨 ACTIVE ALERTS",
-            ])
+            lines.extend(
+                [
+                    "",
+                    "🚨 ACTIVE ALERTS",
+                ]
+            )
 
             for alert_data in dashboard_data["alerts"]["recent_alerts"][:5]:
                 if not alert_data["resolved"]:
-                    level_icon = {"critical": "🔴", "warning": "🟡", "info": "🔵", "emergency": "🚨"}.get(alert_data["level"], "⚪")
+                    level_icon = {"critical": "🔴", "warning": "🟡", "info": "🔵", "emergency": "🚨"}.get(
+                        alert_data["level"], "⚪"
+                    )
                     lines.append(f"   {level_icon} {alert_data['title']}")
 
-        lines.extend([
-            "",
-            f"⏱️  Uptime: {dashboard_data['uptime_info']['uptime_hours']:.1f} hours",
-            f"📊 Availability: {dashboard_data['uptime_info']['availability_percent']:.2f}%",
-            "",
-            "Use 'vexy monitor alerts' for detailed alert information",
-            "Use 'vexy monitor metrics' for detailed metric information",
-        ])
+        lines.extend(
+            [
+                "",
+                f"⏱️  Uptime: {dashboard_data['uptime_info']['uptime_hours']:.1f} hours",
+                f"📊 Availability: {dashboard_data['uptime_info']['availability_percent']:.2f}%",
+                "",
+                "Use 'vexy monitor alerts' for detailed alert information",
+                "Use 'vexy monitor metrics' for detailed metric information",
+            ]
+        )
 
         return "\n".join(lines)
 
@@ -527,36 +517,36 @@ class MonitoringSystem:
         self.alert_manager.add_alert_rule(
             name="high_memory_usage",
             condition=lambda collector: (
-                collector.get_latest_value("memory_usage", MetricType.GAUGE) or 0
-            ) > MEMORY_USAGE_WARNING_MB,
+                (collector.get_latest_value("memory_usage", MetricType.GAUGE) or 0) > MEMORY_USAGE_WARNING_MB
+            ),
             level=AlertLevel.WARNING,
             title="High Memory Usage",
             message_template="Memory usage is above 500MB",
-            cooldown_minutes=10
+            cooldown_minutes=10,
         )
 
         # High error rate alert
         self.alert_manager.add_alert_rule(
             name="high_error_rate",
             condition=lambda collector: (
-                collector.get_latest_value("error_rate", MetricType.RATE) or 0
-            ) > ERROR_RATE_CRITICAL_THRESHOLD,
+                (collector.get_latest_value("error_rate", MetricType.RATE) or 0) > ERROR_RATE_CRITICAL_THRESHOLD
+            ),
             level=AlertLevel.CRITICAL,
             title="High Error Rate",
             message_template="Error rate is above 10%",
-            cooldown_minutes=5
+            cooldown_minutes=5,
         )
 
         # Slow response time alert
         self.alert_manager.add_alert_rule(
             name="slow_response_time",
             condition=lambda collector: (
-                collector.get_latest_value("response_time", MetricType.TIMER) or 0
-            ) > RESPONSE_TIME_WARNING_SECONDS,
+                (collector.get_latest_value("response_time", MetricType.TIMER) or 0) > RESPONSE_TIME_WARNING_SECONDS
+            ),
             level=AlertLevel.WARNING,
             title="Slow Response Time",
             message_template="Response time is above 5 seconds",
-            cooldown_minutes=15
+            cooldown_minutes=15,
         )
 
     def start_monitoring(self) -> None:
@@ -602,28 +592,16 @@ class MonitoringSystem:
 
             # Memory usage
             memory = psutil.virtual_memory()
-            self.metric_collector.record_metric(
-                "system_memory_percent",
-                memory.percent,
-                MetricType.GAUGE
-            )
+            self.metric_collector.record_metric("system_memory_percent", memory.percent, MetricType.GAUGE)
 
             # CPU usage
             cpu_percent = psutil.cpu_percent(interval=1)
-            self.metric_collector.record_metric(
-                "system_cpu_percent",
-                cpu_percent,
-                MetricType.GAUGE
-            )
+            self.metric_collector.record_metric("system_cpu_percent", cpu_percent, MetricType.GAUGE)
 
             # Disk usage
-            disk = psutil.disk_usage('/')
+            disk = psutil.disk_usage("/")
             disk_percent = (disk.used / disk.total) * 100
-            self.metric_collector.record_metric(
-                "system_disk_percent",
-                disk_percent,
-                MetricType.GAUGE
-            )
+            self.metric_collector.record_metric("system_disk_percent", disk_percent, MetricType.GAUGE)
 
         except Exception as e:
             logger.error(f"Error collecting system metrics: {e}")
@@ -632,28 +610,17 @@ class MonitoringSystem:
         """Record metrics for a command execution."""
         # Record command duration
         self.metric_collector.record_metric(
-            "command_duration",
-            duration,
-            MetricType.TIMER,
-            labels={"command": command, "success": str(success)}
+            "command_duration", duration, MetricType.TIMER, labels={"command": command, "success": str(success)}
         )
 
         # Record success/failure counter
         self.metric_collector.record_metric(
-            "command_count",
-            1,
-            MetricType.COUNTER,
-            labels={"command": command, "success": str(success)}
+            "command_count", 1, MetricType.COUNTER, labels={"command": command, "success": str(success)}
         )
 
         # Update error rate if command failed
         if not success:
-            self.metric_collector.record_metric(
-                "error_rate",
-                1.0,
-                MetricType.RATE,
-                labels={"command": command}
-            )
+            self.metric_collector.record_metric("error_rate", 1.0, MetricType.RATE, labels={"command": command})
 
     def get_dashboard_data(self) -> dict[str, Any]:
         """Get current dashboard data."""
@@ -683,9 +650,7 @@ class MonitoringSystem:
             for metric_type in MetricType:
                 points = self.metric_collector.get_metrics(metric_name, metric_type)
                 if points:
-                    export_data["metrics"][metric_name][metric_type.value] = [
-                        point.to_dict() for point in points
-                    ]
+                    export_data["metrics"][metric_name][metric_type.value] = [point.to_dict() for point in points]
 
         with open(filepath, "w") as f:
             json.dump(export_data, f, indent=2)

@@ -589,7 +589,9 @@ class ConfigurationGuidance:
 
         # Welcome and overview
         if not Confirm.ask("\n[cyan]Ready to configure your AI model catalog system?[/cyan]", default=True):
-            self.console.print("[yellow]Setup cancelled. You can run this wizard anytime with: vexy setup_wizard[/yellow]")
+            self.console.print(
+                "[yellow]Setup cancelled. You can run this wizard anytime with: vexy setup_wizard[/yellow]"
+            )
             return
 
         try:
@@ -600,7 +602,9 @@ class ConfigurationGuidance:
             self._interactive_api_key_setup(selected_providers)
 
             # Step 3: Tool integration (optional)
-            if Confirm.ask("\n[cyan]Would you like to configure tool integrations (aichat, codex, mods)?[/cyan]", default=True):
+            if Confirm.ask(
+                "\n[cyan]Would you like to configure tool integrations (aichat, codex, mods)?[/cyan]", default=True
+            ):
                 self._interactive_tool_integration()
 
             # Step 4: Test configuration
@@ -715,20 +719,20 @@ class ConfigurationGuidance:
         provider_categories = {
             "🏢 Major Commercial (Recommended for beginners)": {
                 "providers": ["openai", "anthropic", "google"],
-                "description": "Most stable and well-documented APIs"
+                "description": "Most stable and well-documented APIs",
             },
             "⚡ High Performance": {
                 "providers": ["groq", "cerebras", "together_ai"],
-                "description": "Fast inference, good for development"
+                "description": "Fast inference, good for development",
             },
             "🌐 Aggregators": {
                 "providers": ["openrouter", "anyscale", "deepinfra"],
-                "description": "Access multiple models through single API"
+                "description": "Access multiple models through single API",
             },
             "🔬 Open Source": {
                 "providers": ["huggingface", "ollama", "replicate"],
-                "description": "Open models and local deployment"
-            }
+                "description": "Open models and local deployment",
+            },
         }
 
         selected_providers = []
@@ -738,12 +742,12 @@ class ConfigurationGuidance:
             self.console.print(f"\n[bold yellow]{category}:[/bold yellow]")
             self.console.print(f"[dim]{info['description']}[/dim]")
 
-            providers_str = ", ".join(info['providers'])
+            providers_str = ", ".join(info["providers"])
             self.console.print(f"  Providers: {providers_str}")
 
             if Confirm.ask("  Add providers from this category?", default=(category.startswith("🏢"))):
                 # Allow selection of specific providers
-                for provider in info['providers']:
+                for provider in info["providers"]:
                     if Confirm.ask(f"    Include {provider}?", default=True):
                         selected_providers.append(provider)
 
@@ -803,7 +807,9 @@ class ConfigurationGuidance:
                         break
 
                     if not key.startswith(prefix):
-                        self.console.print(f"    [yellow]⚠️  Warning: Key doesn't start with expected prefix '{prefix}'[/yellow]")
+                        self.console.print(
+                            f"    [yellow]⚠️  Warning: Key doesn't start with expected prefix '{prefix}'[/yellow]"
+                        )
                         if not Confirm.ask("    Continue anyway?", default=False):
                             continue
 
@@ -827,18 +833,10 @@ class ConfigurationGuidance:
             {
                 "name": "aichat",
                 "description": "Terminal-based AI chat with multiple providers",
-                "config_command": "aichat"
+                "config_command": "aichat",
             },
-            {
-                "name": "codex",
-                "description": "Code assistant and automation tool",
-                "config_command": "codex"
-            },
-            {
-                "name": "mods",
-                "description": "AI-powered terminal commands",
-                "config_command": "mods"
-            }
+            {"name": "codex", "description": "Code assistant and automation tool", "config_command": "codex"},
+            {"name": "mods", "description": "AI-powered terminal commands", "config_command": "mods"},
         ]
 
         for tool in tools:
@@ -846,7 +844,9 @@ class ConfigurationGuidance:
             self.console.print(f"  {tool['description']}")
 
             if Confirm.ask(f"  Generate {tool['name']} configuration?", default=False):
-                self.console.print(f"  [cyan]Command: python -m vexy_co_model_catalog generate-configs --tool={tool['config_command']}[/cyan]")
+                self.console.print(
+                    f"  [cyan]Command: python -m vexy_co_model_catalog generate-configs --tool={tool['config_command']}[/cyan]"
+                )
                 self.console.print("  [dim]Run this command after setup completes[/dim]")
 
     def _interactive_health_check(self, providers: list[str]) -> None:
@@ -856,11 +856,15 @@ class ConfigurationGuidance:
         self.console.print("[dim]Testing provider connectivity...[/dim]")
 
         # This would integrate with the actual health check system
-        self.console.print(f"[cyan]Command to run: python -m vexy_co_model_catalog health --providers={','.join(providers)}[/cyan]")
+        self.console.print(
+            f"[cyan]Command to run: python -m vexy_co_model_catalog health --providers={','.join(providers)}[/cyan]"
+        )
         self.console.print("[dim]This will verify API connectivity and authentication[/dim]")
 
         if Confirm.ask("Run health check now?", default=True):
-            self.console.print("[yellow]Health check would run here (integrated with actual CLI health command)[/yellow]")
+            self.console.print(
+                "[yellow]Health check would run here (integrated with actual CLI health command)[/yellow]"
+            )
 
     def _show_completion_summary(self, providers: list[str]) -> None:
         """Show setup completion summary and next steps."""
@@ -888,7 +892,7 @@ class ConfigurationGuidance:
             "   [cyan]python -m vexy_co_model_catalog completion bash --install[/cyan]",
             "",
             "5. Generate tool configs (optional):",
-            "   [cyan]python -m vexy_co_model_catalog generate-configs --tool=aichat[/cyan]"
+            "   [cyan]python -m vexy_co_model_catalog generate-configs --tool=aichat[/cyan]",
         ]
 
         for step in next_steps:
@@ -899,7 +903,9 @@ class ConfigurationGuidance:
             else:
                 self.console.print()
 
-        self.console.print("\n[green]💡 Get help anytime with: [cyan]python -m vexy_co_model_catalog help[/cyan][/green]")
+        self.console.print(
+            "\n[green]💡 Get help anytime with: [cyan]python -m vexy_co_model_catalog help[/cyan][/green]"
+        )
 
 
 def get_enhanced_error_handler() -> EnhancedErrorMessaging:

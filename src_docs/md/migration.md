@@ -11,14 +11,14 @@
 
 ## What changes
 
-| | `dump_models.py` | `vmc` |
-| --- | --- | --- |
-| Where files go | The current directory, flat | `config/json/` and `config/txt/` (or `models/json/` and `models/text/` with `--legacy_output`) |
-| TOML output | `models_<provider>.toml` next to the others | Not written |
-| Failure record | `failed_models.json` in the current directory | `models/extra/failed_providers.json` |
-| Skip check | JSON, TXT and TOML files must all exist | JSON and TXT files must both exist |
-| Retrying failed providers | `--failed_rescan` | `vmc clean --failed`, then fetch again |
-| Concurrency limit | — | `--max_concurrency`, default 8 |
+|                           | `dump_models.py`                              | `vmc`                                                                                          |
+| ------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Where files go            | The current directory, flat                   | `config/json/` and `config/txt/` (or `models/json/` and `models/text/` with `--legacy_output`) |
+| TOML output               | `models_<provider>.toml` next to the others   | Not written                                                                                    |
+| Failure record            | `failed_models.json` in the current directory | `models/extra/failed_providers.json`                                                           |
+| Skip check                | JSON, TXT and TOML files must all exist       | JSON and TXT files must both exist                                                             |
+| Retrying failed providers | `--failed_rescan`                             | `vmc clean --failed`, then fetch again                                                         |
+| Concurrency limit         | —                                             | `--max_concurrency`, default 8                                                                 |
 
 ## Migrate step by step
 
@@ -31,39 +31,39 @@
 
 1. Change to the directory that holds your old `models_*.json` files.
 
-    ```bash
-    cd ~/models
-    ```
+   ```bash
+   cd ~/models
+   ```
 
-2. Optional: run the migration assistant. It needs a source checkout of the repository, because the assistant script is not part of the installed package.
+1. Optional: run the migration assistant. It needs a source checkout of the repository, because the assistant script is not part of the installed package.
 
-    ```bash
-    python /path/to/vexy-co-model-catalog/scripts/migrate_from_dump_models.py
-    ```
+   ```bash
+   python /path/to/vexy-co-model-catalog/scripts/migrate_from_dump_models.py
+   ```
 
-    The assistant looks for `models_*.json`, `models_*.txt` and `models_*.toml` in `.`, `models`, `../models` and `~/models`. It prints how many providers and models it found, which of nine common key variables are set, and a suggested `fetch` command. It changes no files.
+   The assistant looks for `models_*.json`, `models_*.txt` and `models_*.toml` in `.`, `models`, `../models` and `~/models`. It prints how many providers and models it found, which of nine common key variables are set, and a suggested `fetch` command. It changes no files.
 
-3. Fetch fresh catalogs.
+1. Fetch fresh catalogs.
 
-    ```bash
-    vmc fetch
-    ```
+   ```bash
+   vmc fetch
+   ```
 
-4. Compare the new files with the old ones. Because the new files are sorted, sort the old ones the same way before you diff, or compare the TXT lists only:
+1. Compare the new files with the old ones. Because the new files are sorted, sort the old ones the same way before you diff, or compare the TXT lists only:
 
-    ```bash
-    diff <(sort models_openai.txt) <(sort config/txt/models_openai.txt)
-    ```
+   ```bash
+   diff <(sort models_openai.txt) <(sort config/txt/models_openai.txt)
+   ```
 
-5. Point your other tools at the new files. If they need the files flat in one directory, create links there:
+1. Point your other tools at the new files. If they need the files flat in one directory, create links there:
 
-    ```bash
-    vmc link --target_dir=.
-    ```
+   ```bash
+   vmc link --target_dir=.
+   ```
 
-    This links `./models_<provider>.json` and `./models_<provider>.txt` to the files in `config/`. Existing files with those names are replaced by the links, so keep a copy of the old files first if you still need them.
+   This links `./models_<provider>.json` and `./models_<provider>.txt` to the files in `config/`. Existing files with those names are replaced by the links, so keep a copy of the old files first if you still need them.
 
-6. When the new files are in use, archive `dump_models.py` and the old `failed_models.json`.
+1. When the new files are in use, archive `dump_models.py` and the old `failed_models.json`.
 
 ## The `migrate` command
 

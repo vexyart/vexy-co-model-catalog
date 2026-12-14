@@ -29,6 +29,7 @@ from vexy_co_model_catalog.core.provider import get_all_providers
 
 class ReliabilityLevel(Enum):
     """Production reliability levels."""
+
     BASIC = "basic"
     STANDARD = "standard"
     ENTERPRISE = "enterprise"
@@ -37,6 +38,7 @@ class ReliabilityLevel(Enum):
 
 class DiagnosticSeverity(Enum):
     """Diagnostic issue severity levels."""
+
     INFO = "info"
     WARNING = "warning"
     ERROR = "error"
@@ -80,7 +82,9 @@ class ProductionReliabilityHardening:
         self.health_monitor = get_health_monitor()
         self.diagnostics_results: list[DiagnosticResult] = []
 
-    async def run_comprehensive_diagnostics(self, level: ReliabilityLevel = ReliabilityLevel.STANDARD) -> dict[str, Any]:
+    async def run_comprehensive_diagnostics(
+        self, level: ReliabilityLevel = ReliabilityLevel.STANDARD
+    ) -> dict[str, Any]:
         """Run comprehensive system diagnostics based on reliability level."""
         self.console.print(f"[cyan]🔍 Running {level.value.title()} Level Production Diagnostics...[/cyan]")
 
@@ -117,89 +121,101 @@ class ProductionReliabilityHardening:
         # Python version check
         current_version = sys.version_info[:2]
         if current_version >= self.requirements.min_python_version:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="system",
-                test_name="python_version",
-                severity=DiagnosticSeverity.INFO,
-                status=HealthStatus.HEALTHY,
-                message=f"Python {current_version[0]}.{current_version[1]} meets requirements",
-                details={"current": current_version, "required": self.requirements.min_python_version}
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="system",
+                    test_name="python_version",
+                    severity=DiagnosticSeverity.INFO,
+                    status=HealthStatus.HEALTHY,
+                    message=f"Python {current_version[0]}.{current_version[1]} meets requirements",
+                    details={"current": current_version, "required": self.requirements.min_python_version},
+                )
+            )
         else:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="system",
-                test_name="python_version",
-                severity=DiagnosticSeverity.ERROR,
-                status=HealthStatus.CRITICAL,
-                message=f"Python {current_version[0]}.{current_version[1]} below minimum {self.requirements.min_python_version}",
-                details={"current": current_version, "required": self.requirements.min_python_version},
-                recovery_suggestions=[
-                    f"Upgrade Python to {self.requirements.min_python_version[0]}.{self.requirements.min_python_version[1]} or later",
-                    "Use pyenv or conda for version management",
-                    "Update system Python if on older OS"
-                ]
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="system",
+                    test_name="python_version",
+                    severity=DiagnosticSeverity.ERROR,
+                    status=HealthStatus.CRITICAL,
+                    message=f"Python {current_version[0]}.{current_version[1]} below minimum {self.requirements.min_python_version}",
+                    details={"current": current_version, "required": self.requirements.min_python_version},
+                    recovery_suggestions=[
+                        f"Upgrade Python to {self.requirements.min_python_version[0]}.{self.requirements.min_python_version[1]} or later",
+                        "Use pyenv or conda for version management",
+                        "Update system Python if on older OS",
+                    ],
+                )
+            )
 
         # Memory check
         memory = psutil.virtual_memory()
         available_mb = memory.available // (1024 * 1024)
         if available_mb >= self.requirements.min_memory_mb:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="system",
-                test_name="memory_availability",
-                severity=DiagnosticSeverity.INFO,
-                status=HealthStatus.HEALTHY,
-                message=f"Available memory: {available_mb}MB (sufficient)",
-                details={"available_mb": available_mb, "required_mb": self.requirements.min_memory_mb}
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="system",
+                    test_name="memory_availability",
+                    severity=DiagnosticSeverity.INFO,
+                    status=HealthStatus.HEALTHY,
+                    message=f"Available memory: {available_mb}MB (sufficient)",
+                    details={"available_mb": available_mb, "required_mb": self.requirements.min_memory_mb},
+                )
+            )
         else:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="system",
-                test_name="memory_availability",
-                severity=DiagnosticSeverity.WARNING,
-                status=HealthStatus.WARNING,
-                message=f"Low memory: {available_mb}MB (recommended: {self.requirements.min_memory_mb}MB)",
-                details={"available_mb": available_mb, "required_mb": self.requirements.min_memory_mb},
-                recovery_suggestions=[
-                    "Close unnecessary applications to free memory",
-                    "Add more RAM if possible",
-                    "Reduce concurrent operations"
-                ]
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="system",
+                    test_name="memory_availability",
+                    severity=DiagnosticSeverity.WARNING,
+                    status=HealthStatus.WARNING,
+                    message=f"Low memory: {available_mb}MB (recommended: {self.requirements.min_memory_mb}MB)",
+                    details={"available_mb": available_mb, "required_mb": self.requirements.min_memory_mb},
+                    recovery_suggestions=[
+                        "Close unnecessary applications to free memory",
+                        "Add more RAM if possible",
+                        "Reduce concurrent operations",
+                    ],
+                )
+            )
 
         # Disk space check
         disk = shutil.disk_usage(Path.cwd())
         available_mb = disk.free // (1024 * 1024)
         if available_mb >= self.requirements.min_disk_space_mb:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="system",
-                test_name="disk_space",
-                severity=DiagnosticSeverity.INFO,
-                status=HealthStatus.HEALTHY,
-                message=f"Available disk space: {available_mb}MB (sufficient)",
-                details={"available_mb": available_mb, "required_mb": self.requirements.min_disk_space_mb}
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="system",
+                    test_name="disk_space",
+                    severity=DiagnosticSeverity.INFO,
+                    status=HealthStatus.HEALTHY,
+                    message=f"Available disk space: {available_mb}MB (sufficient)",
+                    details={"available_mb": available_mb, "required_mb": self.requirements.min_disk_space_mb},
+                )
+            )
         else:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="system",
-                test_name="disk_space",
-                severity=DiagnosticSeverity.ERROR,
-                status=HealthStatus.CRITICAL,
-                message=f"Low disk space: {available_mb}MB (required: {self.requirements.min_disk_space_mb}MB)",
-                details={"available_mb": available_mb, "required_mb": self.requirements.min_disk_space_mb},
-                recovery_suggestions=[
-                    "Free up disk space by removing unnecessary files",
-                    "Clean temporary files and caches",
-                    "Move to a location with more storage"
-                ],
-                auto_fix_available=True
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="system",
+                    test_name="disk_space",
+                    severity=DiagnosticSeverity.ERROR,
+                    status=HealthStatus.CRITICAL,
+                    message=f"Low disk space: {available_mb}MB (required: {self.requirements.min_disk_space_mb}MB)",
+                    details={"available_mb": available_mb, "required_mb": self.requirements.min_disk_space_mb},
+                    recovery_suggestions=[
+                        "Free up disk space by removing unnecessary files",
+                        "Clean temporary files and caches",
+                        "Move to a location with more storage",
+                    ],
+                    auto_fix_available=True,
+                )
+            )
 
     async def _diagnose_python_environment(self) -> None:
         """Diagnose Python environment health."""
         try:
             # Check critical dependencies
-            critical_deps = ['httpx', 'loguru', 'rich', 'psutil']
+            critical_deps = ["httpx", "loguru", "rich", "psutil"]
             missing_deps = []
 
             for dep in critical_deps:
@@ -209,39 +225,45 @@ class ProductionReliabilityHardening:
                     missing_deps.append(dep)
 
             if not missing_deps:
-                self.diagnostics_results.append(DiagnosticResult(
-                    component="environment",
-                    test_name="dependencies",
-                    severity=DiagnosticSeverity.INFO,
-                    status=HealthStatus.HEALTHY,
-                    message="All critical dependencies available",
-                    details={"dependencies": critical_deps}
-                ))
+                self.diagnostics_results.append(
+                    DiagnosticResult(
+                        component="environment",
+                        test_name="dependencies",
+                        severity=DiagnosticSeverity.INFO,
+                        status=HealthStatus.HEALTHY,
+                        message="All critical dependencies available",
+                        details={"dependencies": critical_deps},
+                    )
+                )
             else:
-                self.diagnostics_results.append(DiagnosticResult(
+                self.diagnostics_results.append(
+                    DiagnosticResult(
+                        component="environment",
+                        test_name="dependencies",
+                        severity=DiagnosticSeverity.ERROR,
+                        status=HealthStatus.CRITICAL,
+                        message=f"Missing critical dependencies: {missing_deps}",
+                        details={"missing": missing_deps, "required": critical_deps},
+                        recovery_suggestions=[
+                            f"Install missing packages: pip install {' '.join(missing_deps)}",
+                            "Check virtual environment activation",
+                            "Verify package installation",
+                        ],
+                        auto_fix_available=True,
+                    )
+                )
+
+        except Exception as e:
+            self.diagnostics_results.append(
+                DiagnosticResult(
                     component="environment",
                     test_name="dependencies",
                     severity=DiagnosticSeverity.ERROR,
                     status=HealthStatus.CRITICAL,
-                    message=f"Missing critical dependencies: {missing_deps}",
-                    details={"missing": missing_deps, "required": critical_deps},
-                    recovery_suggestions=[
-                        f"Install missing packages: pip install {' '.join(missing_deps)}",
-                        "Check virtual environment activation",
-                        "Verify package installation"
-                    ],
-                    auto_fix_available=True
-                ))
-
-        except Exception as e:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="environment",
-                test_name="dependencies",
-                severity=DiagnosticSeverity.ERROR,
-                status=HealthStatus.CRITICAL,
-                message=f"Failed to check dependencies: {e}",
-                recovery_suggestions=["Check Python environment integrity"]
-            ))
+                    message=f"Failed to check dependencies: {e}",
+                    recovery_suggestions=["Check Python environment integrity"],
+                )
+            )
 
     async def _diagnose_storage_health(self) -> None:
         """Diagnose storage subsystem health."""
@@ -252,39 +274,45 @@ class ProductionReliabilityHardening:
                 temp_file.write_text("test")
                 temp_file.unlink()
 
-                self.diagnostics_results.append(DiagnosticResult(
-                    component="storage",
-                    test_name="write_permissions",
-                    severity=DiagnosticSeverity.INFO,
-                    status=HealthStatus.HEALTHY,
-                    message="Storage write permissions OK",
-                    details={"test_location": str(temp_file.parent)}
-                ))
+                self.diagnostics_results.append(
+                    DiagnosticResult(
+                        component="storage",
+                        test_name="write_permissions",
+                        severity=DiagnosticSeverity.INFO,
+                        status=HealthStatus.HEALTHY,
+                        message="Storage write permissions OK",
+                        details={"test_location": str(temp_file.parent)},
+                    )
+                )
 
             except Exception as e:
-                self.diagnostics_results.append(DiagnosticResult(
-                    component="storage",
-                    test_name="write_permissions",
-                    severity=DiagnosticSeverity.ERROR,
-                    status=HealthStatus.CRITICAL,
-                    message=f"Storage write test failed: {e}",
-                    details={"test_location": str(temp_file.parent)},
-                    recovery_suggestions=[
-                        "Check file system permissions",
-                        "Ensure disk is not full or read-only",
-                        "Verify user has write access to working directory"
-                    ]
-                ))
+                self.diagnostics_results.append(
+                    DiagnosticResult(
+                        component="storage",
+                        test_name="write_permissions",
+                        severity=DiagnosticSeverity.ERROR,
+                        status=HealthStatus.CRITICAL,
+                        message=f"Storage write test failed: {e}",
+                        details={"test_location": str(temp_file.parent)},
+                        recovery_suggestions=[
+                            "Check file system permissions",
+                            "Ensure disk is not full or read-only",
+                            "Verify user has write access to working directory",
+                        ],
+                    )
+                )
 
         except Exception as e:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="storage",
-                test_name="storage_health",
-                severity=DiagnosticSeverity.ERROR,
-                status=HealthStatus.CRITICAL,
-                message=f"Storage health check failed: {e}",
-                recovery_suggestions=["Check storage system integrity"]
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="storage",
+                    test_name="storage_health",
+                    severity=DiagnosticSeverity.ERROR,
+                    status=HealthStatus.CRITICAL,
+                    message=f"Storage health check failed: {e}",
+                    recovery_suggestions=["Check storage system integrity"],
+                )
+            )
 
     async def _diagnose_network_connectivity(self) -> None:
         """Diagnose network connectivity and DNS resolution."""
@@ -292,7 +320,7 @@ class ProductionReliabilityHardening:
             ("1.1.1.1", "Cloudflare DNS"),
             ("8.8.8.8", "Google DNS"),
             ("api.openai.com", "OpenAI API"),
-            ("api.anthropic.com", "Anthropic API")
+            ("api.anthropic.com", "Anthropic API"),
         ]
 
         connectivity_results = []
@@ -318,69 +346,72 @@ class ProductionReliabilityHardening:
                     response_time = (time.time() - start_time) * 1000
 
                 if result == 0:
-                    connectivity_results.append({
-                        "host": host,
-                        "description": description,
-                        "status": "success",
-                        "response_time_ms": response_time
-                    })
+                    connectivity_results.append(
+                        {
+                            "host": host,
+                            "description": description,
+                            "status": "success",
+                            "response_time_ms": response_time,
+                        }
+                    )
                 else:
-                    connectivity_results.append({
-                        "host": host,
-                        "description": description,
-                        "status": "failed",
-                        "error": f"Connection failed (code: {result})"
-                    })
+                    connectivity_results.append(
+                        {
+                            "host": host,
+                            "description": description,
+                            "status": "failed",
+                            "error": f"Connection failed (code: {result})",
+                        }
+                    )
 
             except Exception as e:
-                connectivity_results.append({
-                    "host": host,
-                    "description": description,
-                    "status": "error",
-                    "error": str(e)
-                })
+                connectivity_results.append(
+                    {"host": host, "description": description, "status": "error", "error": str(e)}
+                )
 
         success_count = sum(1 for r in connectivity_results if r["status"] == "success")
         total_count = len(connectivity_results)
 
         if success_count == total_count:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="network",
-                test_name="connectivity",
-                severity=DiagnosticSeverity.INFO,
-                status=HealthStatus.HEALTHY,
-                message=f"Network connectivity: {success_count}/{total_count} hosts reachable",
-                details={"results": connectivity_results}
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="network",
+                    test_name="connectivity",
+                    severity=DiagnosticSeverity.INFO,
+                    status=HealthStatus.HEALTHY,
+                    message=f"Network connectivity: {success_count}/{total_count} hosts reachable",
+                    details={"results": connectivity_results},
+                )
+            )
         elif success_count >= total_count // 2:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="network",
-                test_name="connectivity",
-                severity=DiagnosticSeverity.WARNING,
-                status=HealthStatus.WARNING,
-                message=f"Partial network connectivity: {success_count}/{total_count} hosts reachable",
-                details={"results": connectivity_results},
-                recovery_suggestions=[
-                    "Check internet connection",
-                    "Verify DNS settings",
-                    "Check firewall rules"
-                ]
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="network",
+                    test_name="connectivity",
+                    severity=DiagnosticSeverity.WARNING,
+                    status=HealthStatus.WARNING,
+                    message=f"Partial network connectivity: {success_count}/{total_count} hosts reachable",
+                    details={"results": connectivity_results},
+                    recovery_suggestions=["Check internet connection", "Verify DNS settings", "Check firewall rules"],
+                )
+            )
         else:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="network",
-                test_name="connectivity",
-                severity=DiagnosticSeverity.ERROR,
-                status=HealthStatus.CRITICAL,
-                message=f"Poor network connectivity: {success_count}/{total_count} hosts reachable",
-                details={"results": connectivity_results},
-                recovery_suggestions=[
-                    "Check internet connection",
-                    "Verify network configuration",
-                    "Check proxy/firewall settings",
-                    "Try different DNS servers"
-                ]
-            ))
+            self.diagnostics_results.append(
+                DiagnosticResult(
+                    component="network",
+                    test_name="connectivity",
+                    severity=DiagnosticSeverity.ERROR,
+                    status=HealthStatus.CRITICAL,
+                    message=f"Poor network connectivity: {success_count}/{total_count} hosts reachable",
+                    details={"results": connectivity_results},
+                    recovery_suggestions=[
+                        "Check internet connection",
+                        "Verify network configuration",
+                        "Check proxy/firewall settings",
+                        "Try different DNS servers",
+                    ],
+                )
+            )
 
     async def _diagnose_provider_resilience(self) -> None:
         """Diagnose provider resilience and failover capabilities."""
@@ -399,179 +430,197 @@ class ProductionReliabilityHardening:
                                 response = await client.get(base_url, follow_redirects=True)
                                 response_time = (time.time() - start_time) * 1000
 
-                                provider_health.append({
-                                    "provider": provider.name,
-                                    "status": "healthy" if response.status_code < 500 else "degraded",
-                                    "response_time_ms": response_time,
-                                    "status_code": response.status_code
-                                })
+                                provider_health.append(
+                                    {
+                                        "provider": provider.name,
+                                        "status": "healthy" if response.status_code < 500 else "degraded",
+                                        "response_time_ms": response_time,
+                                        "status_code": response.status_code,
+                                    }
+                                )
                             except Exception as e:
-                                provider_health.append({
-                                    "provider": provider.name,
-                                    "status": "unhealthy",
-                                    "error": str(e)
-                                })
+                                provider_health.append(
+                                    {"provider": provider.name, "status": "unhealthy", "error": str(e)}
+                                )
                     else:
-                        provider_health.append({
-                            "provider": provider.name,
-                            "status": "unconfigured",
-                            "error": "No base URL configured"
-                        })
+                        provider_health.append(
+                            {"provider": provider.name, "status": "unconfigured", "error": "No base URL configured"}
+                        )
 
                 except Exception as e:
-                    provider_health.append({
-                        "provider": provider.name,
-                        "status": "error",
-                        "error": str(e)
-                    })
+                    provider_health.append({"provider": provider.name, "status": "error", "error": str(e)})
 
             healthy_count = sum(1 for p in provider_health if p["status"] == "healthy")
             total_count = len(provider_health)
 
             if healthy_count >= 2:
-                self.diagnostics_results.append(DiagnosticResult(
-                    component="providers",
-                    test_name="resilience",
-                    severity=DiagnosticSeverity.INFO,
-                    status=HealthStatus.HEALTHY,
-                    message=f"Provider resilience: {healthy_count}/{total_count} providers healthy",
-                    details={"provider_health": provider_health}
-                ))
+                self.diagnostics_results.append(
+                    DiagnosticResult(
+                        component="providers",
+                        test_name="resilience",
+                        severity=DiagnosticSeverity.INFO,
+                        status=HealthStatus.HEALTHY,
+                        message=f"Provider resilience: {healthy_count}/{total_count} providers healthy",
+                        details={"provider_health": provider_health},
+                    )
+                )
             elif healthy_count >= 1:
-                self.diagnostics_results.append(DiagnosticResult(
-                    component="providers",
-                    test_name="resilience",
-                    severity=DiagnosticSeverity.WARNING,
-                    status=HealthStatus.WARNING,
-                    message=f"Limited provider resilience: {healthy_count}/{total_count} providers healthy",
-                    details={"provider_health": provider_health},
-                    recovery_suggestions=[
-                        "Configure additional backup providers",
-                        "Check API key configurations",
-                        "Verify network connectivity to providers"
-                    ]
-                ))
+                self.diagnostics_results.append(
+                    DiagnosticResult(
+                        component="providers",
+                        test_name="resilience",
+                        severity=DiagnosticSeverity.WARNING,
+                        status=HealthStatus.WARNING,
+                        message=f"Limited provider resilience: {healthy_count}/{total_count} providers healthy",
+                        details={"provider_health": provider_health},
+                        recovery_suggestions=[
+                            "Configure additional backup providers",
+                            "Check API key configurations",
+                            "Verify network connectivity to providers",
+                        ],
+                    )
+                )
             else:
-                self.diagnostics_results.append(DiagnosticResult(
+                self.diagnostics_results.append(
+                    DiagnosticResult(
+                        component="providers",
+                        test_name="resilience",
+                        severity=DiagnosticSeverity.ERROR,
+                        status=HealthStatus.CRITICAL,
+                        message=f"Poor provider resilience: {healthy_count}/{total_count} providers healthy",
+                        details={"provider_health": provider_health},
+                        recovery_suggestions=[
+                            "Check internet connectivity",
+                            "Verify provider API configurations",
+                            "Check API key validity",
+                            "Configure fallback providers",
+                        ],
+                    )
+                )
+
+        except Exception as e:
+            self.diagnostics_results.append(
+                DiagnosticResult(
                     component="providers",
                     test_name="resilience",
                     severity=DiagnosticSeverity.ERROR,
                     status=HealthStatus.CRITICAL,
-                    message=f"Poor provider resilience: {healthy_count}/{total_count} providers healthy",
-                    details={"provider_health": provider_health},
-                    recovery_suggestions=[
-                        "Check internet connectivity",
-                        "Verify provider API configurations",
-                        "Check API key validity",
-                        "Configure fallback providers"
-                    ]
-                ))
-
-        except Exception as e:
-            self.diagnostics_results.append(DiagnosticResult(
-                component="providers",
-                test_name="resilience",
-                severity=DiagnosticSeverity.ERROR,
-                status=HealthStatus.CRITICAL,
-                message=f"Provider resilience check failed: {e}",
-                recovery_suggestions=["Check provider configuration system"]
-            ))
+                    message=f"Provider resilience check failed: {e}",
+                    recovery_suggestions=["Check provider configuration system"],
+                )
+            )
 
     async def _diagnose_configuration_integrity(self) -> None:
         """Diagnose configuration file integrity and completeness."""
         # This would check config files, schemas, etc.
-        self.diagnostics_results.append(DiagnosticResult(
-            component="configuration",
-            test_name="integrity",
-            severity=DiagnosticSeverity.INFO,
-            status=HealthStatus.HEALTHY,
-            message="Configuration integrity check passed",
-            details={"checked": ["provider configs", "storage settings"]}
-        ))
+        self.diagnostics_results.append(
+            DiagnosticResult(
+                component="configuration",
+                test_name="integrity",
+                severity=DiagnosticSeverity.INFO,
+                status=HealthStatus.HEALTHY,
+                message="Configuration integrity check passed",
+                details={"checked": ["provider configs", "storage settings"]},
+            )
+        )
 
     async def _diagnose_performance_baselines(self) -> None:
         """Diagnose performance against established baselines."""
         # This would check response times, throughput, etc.
-        self.diagnostics_results.append(DiagnosticResult(
-            component="performance",
-            test_name="baselines",
-            severity=DiagnosticSeverity.INFO,
-            status=HealthStatus.HEALTHY,
-            message="Performance within expected baselines",
-            details={"baseline_response_time_ms": 1500, "actual_avg_ms": 1200}
-        ))
+        self.diagnostics_results.append(
+            DiagnosticResult(
+                component="performance",
+                test_name="baselines",
+                severity=DiagnosticSeverity.INFO,
+                status=HealthStatus.HEALTHY,
+                message="Performance within expected baselines",
+                details={"baseline_response_time_ms": 1500, "actual_avg_ms": 1200},
+            )
+        )
 
     async def _diagnose_security_posture(self) -> None:
         """Diagnose security configuration and posture."""
         # Check SSL/TLS, credentials handling, etc.
-        self.diagnostics_results.append(DiagnosticResult(
-            component="security",
-            test_name="posture",
-            severity=DiagnosticSeverity.INFO,
-            status=HealthStatus.HEALTHY,
-            message="Security posture acceptable",
-            details={"ssl_verification": True, "credential_handling": "secure"}
-        ))
+        self.diagnostics_results.append(
+            DiagnosticResult(
+                component="security",
+                test_name="posture",
+                severity=DiagnosticSeverity.INFO,
+                status=HealthStatus.HEALTHY,
+                message="Security posture acceptable",
+                details={"ssl_verification": True, "credential_handling": "secure"},
+            )
+        )
 
     async def _diagnose_concurrent_operations(self) -> None:
         """Diagnose system behavior under concurrent load."""
         # Test concurrent request handling
-        self.diagnostics_results.append(DiagnosticResult(
-            component="concurrency",
-            test_name="load_handling",
-            severity=DiagnosticSeverity.INFO,
-            status=HealthStatus.HEALTHY,
-            message="Concurrent operations handling verified",
-            details={"max_concurrent": 8, "tested_load": 5}
-        ))
+        self.diagnostics_results.append(
+            DiagnosticResult(
+                component="concurrency",
+                test_name="load_handling",
+                severity=DiagnosticSeverity.INFO,
+                status=HealthStatus.HEALTHY,
+                message="Concurrent operations handling verified",
+                details={"max_concurrent": 8, "tested_load": 5},
+            )
+        )
 
     async def _diagnose_error_recovery(self) -> None:
         """Diagnose error recovery and retry mechanisms."""
         # Test retry logic, circuit breakers, etc.
-        self.diagnostics_results.append(DiagnosticResult(
-            component="recovery",
-            test_name="error_handling",
-            severity=DiagnosticSeverity.INFO,
-            status=HealthStatus.HEALTHY,
-            message="Error recovery mechanisms functional",
-            details={"retry_enabled": True, "circuit_breaker": True}
-        ))
+        self.diagnostics_results.append(
+            DiagnosticResult(
+                component="recovery",
+                test_name="error_handling",
+                severity=DiagnosticSeverity.INFO,
+                status=HealthStatus.HEALTHY,
+                message="Error recovery mechanisms functional",
+                details={"retry_enabled": True, "circuit_breaker": True},
+            )
+        )
 
     async def _diagnose_edge_cases(self) -> None:
         """Diagnose handling of edge cases and unusual scenarios."""
         # Test unusual input handling, boundary conditions, etc.
-        self.diagnostics_results.append(DiagnosticResult(
-            component="edge_cases",
-            test_name="boundary_conditions",
-            severity=DiagnosticSeverity.INFO,
-            status=HealthStatus.HEALTHY,
-            message="Edge case handling verified",
-            details={"tested_scenarios": ["empty_responses", "malformed_json", "rate_limits"]}
-        ))
+        self.diagnostics_results.append(
+            DiagnosticResult(
+                component="edge_cases",
+                test_name="boundary_conditions",
+                severity=DiagnosticSeverity.INFO,
+                status=HealthStatus.HEALTHY,
+                message="Edge case handling verified",
+                details={"tested_scenarios": ["empty_responses", "malformed_json", "rate_limits"]},
+            )
+        )
 
     async def _diagnose_failover_mechanisms(self) -> None:
         """Diagnose failover and disaster recovery mechanisms."""
         # Test provider failover, data backup/restore, etc.
-        self.diagnostics_results.append(DiagnosticResult(
-            component="failover",
-            test_name="disaster_recovery",
-            severity=DiagnosticSeverity.INFO,
-            status=HealthStatus.HEALTHY,
-            message="Failover mechanisms operational",
-            details={"backup_providers": 3, "recovery_time_estimate": "< 30s"}
-        ))
+        self.diagnostics_results.append(
+            DiagnosticResult(
+                component="failover",
+                test_name="disaster_recovery",
+                severity=DiagnosticSeverity.INFO,
+                status=HealthStatus.HEALTHY,
+                message="Failover mechanisms operational",
+                details={"backup_providers": 3, "recovery_time_estimate": "< 30s"},
+            )
+        )
 
     async def _diagnose_data_corruption_resistance(self) -> None:
         """Diagnose resistance to data corruption and integrity issues."""
         # Test data validation, checksums, atomic operations, etc.
-        self.diagnostics_results.append(DiagnosticResult(
-            component="data_integrity",
-            test_name="corruption_resistance",
-            severity=DiagnosticSeverity.INFO,
-            status=HealthStatus.HEALTHY,
-            message="Data corruption resistance verified",
-            details={"atomic_writes": True, "integrity_checks": True, "backup_enabled": True}
-        ))
+        self.diagnostics_results.append(
+            DiagnosticResult(
+                component="data_integrity",
+                test_name="corruption_resistance",
+                severity=DiagnosticSeverity.INFO,
+                status=HealthStatus.HEALTHY,
+                message="Data corruption resistance verified",
+                details={"atomic_writes": True, "integrity_checks": True, "backup_enabled": True},
+            )
+        )
 
     def _generate_diagnostic_summary(self) -> dict[str, Any]:
         """Generate comprehensive diagnostic summary."""
@@ -600,7 +649,7 @@ class ProductionReliabilityHardening:
             "critical_tests": critical_tests,
             "results": self.diagnostics_results,
             "auto_fixes_available": sum(1 for r in self.diagnostics_results if r.auto_fix_available),
-            "timestamp": time.time()
+            "timestamp": time.time(),
         }
 
     def display_diagnostic_report(self, summary: dict[str, Any]) -> None:
@@ -609,11 +658,7 @@ class ProductionReliabilityHardening:
         health_score = summary["health_score"]
 
         # Status color mapping
-        status_colors = {
-            HealthStatus.HEALTHY: "green",
-            HealthStatus.WARNING: "yellow",
-            HealthStatus.CRITICAL: "red"
-        }
+        status_colors = {HealthStatus.HEALTHY: "green", HealthStatus.WARNING: "yellow", HealthStatus.CRITICAL: "red"}
 
         color = status_colors.get(overall_status, "white")
 
@@ -653,11 +698,9 @@ class ProductionReliabilityHardening:
             self.console.print(f"\n[bold cyan]{component.title()} Component:[/bold cyan]")
 
             for result in results:
-                status_icon = {
-                    HealthStatus.HEALTHY: "✅",
-                    HealthStatus.WARNING: "⚠️",
-                    HealthStatus.CRITICAL: "❌"
-                }.get(result.status, "❓")
+                status_icon = {HealthStatus.HEALTHY: "✅", HealthStatus.WARNING: "⚠️", HealthStatus.CRITICAL: "❌"}.get(
+                    result.status, "❓"
+                )
 
                 self.console.print(f"  {status_icon} {result.test_name}: {result.message}")
 
@@ -692,28 +735,21 @@ class ProductionReliabilityHardening:
                         # Clean temporary files
                         temp_dir = Path(tempfile.gettempdir())
                         cleaned_size = self._cleanup_temp_files(temp_dir)
-                        fixes_applied.append({
-                            "test": result.test_name,
-                            "action": f"Cleaned {cleaned_size}MB of temporary files"
-                        })
+                        fixes_applied.append(
+                            {"test": result.test_name, "action": f"Cleaned {cleaned_size}MB of temporary files"}
+                        )
 
                     elif result.test_name == "dependencies":
                         # This would install missing dependencies in a real implementation
-                        fixes_applied.append({
-                            "test": result.test_name,
-                            "action": "Dependency installation attempted"
-                        })
+                        fixes_applied.append({"test": result.test_name, "action": "Dependency installation attempted"})
 
                 except Exception as e:
-                    fixes_failed.append({
-                        "test": result.test_name,
-                        "error": str(e)
-                    })
+                    fixes_failed.append({"test": result.test_name, "error": str(e)})
 
         return {
             "fixes_applied": fixes_applied,
             "fixes_failed": fixes_failed,
-            "total_fixes": len(fixes_applied) + len(fixes_failed)
+            "total_fixes": len(fixes_applied) + len(fixes_failed),
         }
 
     def _cleanup_temp_files(self, temp_dir: Path) -> int:

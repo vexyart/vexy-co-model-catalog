@@ -82,11 +82,7 @@ class QualityMetrics:
         smell_deduction = min(len(self.code_smells) * 3, 20)
         complexity_score = max(100 - complexity_deduction - smell_deduction, 0)
 
-        return (
-            docstring_score * docstring_weight +
-            typing_score * typing_weight +
-            complexity_score * complexity_weight
-        )
+        return docstring_score * docstring_weight + typing_score * typing_weight + complexity_score * complexity_weight
 
 
 class CodeQualityAnalyzer:
@@ -98,7 +94,7 @@ class CodeQualityAnalyzer:
     def analyze_file(self, file_path: Path) -> QualityMetrics:
         """Analyze a single Python file for quality metrics."""
         try:
-            with open(file_path, encoding='utf-8') as f:
+            with open(file_path, encoding="utf-8") as f:
                 content = f.read()
 
             tree = ast.parse(content)
@@ -127,7 +123,7 @@ class CodeQualityAnalyzer:
         func_name = f"{file_name}:{node.name}()"
 
         # Count function
-        if node.name.startswith('_') and not node.name.startswith('__'):
+        if node.name.startswith("_") and not node.name.startswith("__"):
             # Private method
             metrics.total_methods += 1
             if self._has_return_type_hint(node):
@@ -140,12 +136,12 @@ class CodeQualityAnalyzer:
 
         # Check docstring
         if ast.get_docstring(node):
-            if node.name.startswith('_') and not node.name.startswith('__'):
+            if node.name.startswith("_") and not node.name.startswith("__"):
                 pass  # Don't count private method docstrings for now
             else:
                 metrics.documented_functions += 1
         # Skip dunder methods for docstring requirements
-        elif not node.name.startswith('__'):
+        elif not node.name.startswith("__"):
             metrics.missing_docstrings.append(func_name)
 
         # Check type hints
@@ -184,25 +180,34 @@ class CodeQualityAnalyzer:
     def _has_comprehensive_type_hints(self, node: ast.FunctionDef) -> bool:
         """Check if function has comprehensive type hints."""
         # Skip dunder methods and some special cases
-        if node.name in ['__init__', '__str__', '__repr__', '__eq__', '__hash__']:
+        if node.name in ["__init__", "__str__", "__repr__", "__eq__", "__hash__"]:
             return True
 
         # Check arguments (skip 'self' and 'cls')
-        start_idx = 1 if node.args.args and node.args.args[0].arg in ['self', 'cls'] else 0
+        start_idx = 1 if node.args.args and node.args.args[0].arg in ["self", "cls"] else 0
 
         for arg in node.args.args[start_idx:]:
             if arg.annotation is None:
                 return False
 
         # Check return type (skip __init__ methods)
-        return not (node.name != '__init__' and node.returns is None)
+        return not (node.name != "__init__" and node.returns is None)
 
     def _calculate_complexity(self, node: ast.FunctionDef) -> int:
         """Calculate cyclomatic complexity of a function."""
         complexity = 1  # Base complexity
 
         for child in ast.walk(node):
-            if isinstance(child, ast.If | ast.While | ast.For | ast.AsyncFor | ast.ExceptHandler | (ast.And | ast.Or) | ast.comprehension):
+            if isinstance(
+                child,
+                ast.If
+                | ast.While
+                | ast.For
+                | ast.AsyncFor
+                | ast.ExceptHandler
+                | (ast.And | ast.Or)
+                | ast.comprehension,
+            ):
                 complexity += 1
 
         return complexity
@@ -210,7 +215,7 @@ class CodeQualityAnalyzer:
     def _check_code_smells(self, node: ast.FunctionDef, metrics: QualityMetrics, func_name: str) -> None:
         """Check for common code smells."""
         # Long function (>50 lines)
-        if hasattr(node, 'lineno') and hasattr(node, 'end_lineno'):
+        if hasattr(node, "lineno") and hasattr(node, "end_lineno"):
             if node.end_lineno and node.lineno:
                 lines = node.end_lineno - node.lineno
                 if lines > MAX_FUNCTION_LINES:
@@ -290,7 +295,15 @@ class CodeQualityAnalyzer:
 
         # Quality score
         score = metrics.overall_quality_score
-        score_status = "🟢 Excellent" if score >= 90 else "🟡 Good" if score >= 80 else "🟠 Fair" if score >= 70 else "🔴 Needs Work"
+        score_status = (
+            "🟢 Excellent"
+            if score >= 90
+            else "🟡 Good"
+            if score >= 80
+            else "🟠 Fair"
+            if score >= 70
+            else "🔴 Needs Work"
+        )
 
         summary_table.add_row("Overall Quality Score", f"{score:.1f}/100", "", score_status)
 
@@ -301,7 +314,7 @@ class CodeQualityAnalyzer:
             "Docstring Coverage",
             f"{metrics.documented_functions + metrics.documented_classes}/{metrics.total_functions + metrics.total_classes}",
             f"{doc_coverage:.1f}%",
-            doc_status
+            doc_status,
         )
 
         # Type hint coverage
@@ -311,7 +324,7 @@ class CodeQualityAnalyzer:
             "Type Hint Coverage",
             f"{metrics.typed_functions + metrics.typed_methods}/{metrics.total_functions + metrics.total_methods}",
             f"{type_coverage:.1f}%",
-            type_status
+            type_status,
         )
 
         # Issues summary
@@ -336,11 +349,7 @@ class CodeQualityAnalyzer:
         file_table.add_column("Quality", justify="center")
 
         # Sort files by quality score
-        sorted_files = sorted(
-            file_metrics.items(),
-            key=lambda x: x[1].overall_quality_score,
-            reverse=True
-        )
+        sorted_files = sorted(file_metrics.items(), key=lambda x: x[1].overall_quality_score, reverse=True)
 
         for file_path, metrics in sorted_files[:15]:  # Show top 15 files
             doc_coverage = metrics.docstring_coverage
@@ -348,7 +357,9 @@ class CodeQualityAnalyzer:
             issues = len(metrics.complexity_issues) + len(metrics.code_smells)
             quality_score = metrics.overall_quality_score
 
-            quality_icon = "🟢" if quality_score >= 90 else "🟡" if quality_score >= 80 else "🟠" if quality_score >= 70 else "🔴"
+            quality_icon = (
+                "🟢" if quality_score >= 90 else "🟡" if quality_score >= 80 else "🟠" if quality_score >= 70 else "🔴"
+            )
 
             file_table.add_row(
                 file_path,
@@ -357,7 +368,7 @@ class CodeQualityAnalyzer:
                 f"{doc_coverage:.0f}%",
                 f"{type_coverage:.0f}%",
                 str(issues),
-                f"{quality_icon} {quality_score:.0f}"
+                f"{quality_icon} {quality_score:.0f}",
             )
 
         self.console.print(file_table)
@@ -373,11 +384,13 @@ class CodeQualityAnalyzer:
                 if len(metrics.missing_docstrings) > 10:
                     panel_content += f"\\n... and {len(metrics.missing_docstrings) - 10} more"
 
-                self.console.print(Panel(
-                    panel_content,
-                    title=f"📝 Missing Docstrings ({len(metrics.missing_docstrings)})",
-                    border_style="yellow"
-                ))
+                self.console.print(
+                    Panel(
+                        panel_content,
+                        title=f"📝 Missing Docstrings ({len(metrics.missing_docstrings)})",
+                        border_style="yellow",
+                    )
+                )
 
             # Missing type hints
             if metrics.missing_type_hints:
@@ -385,11 +398,13 @@ class CodeQualityAnalyzer:
                 if len(metrics.missing_type_hints) > 10:
                     panel_content += f"\\n... and {len(metrics.missing_type_hints) - 10} more"
 
-                self.console.print(Panel(
-                    panel_content,
-                    title=f"🏷️ Missing Type Hints ({len(metrics.missing_type_hints)})",
-                    border_style="blue"
-                ))
+                self.console.print(
+                    Panel(
+                        panel_content,
+                        title=f"🏷️ Missing Type Hints ({len(metrics.missing_type_hints)})",
+                        border_style="blue",
+                    )
+                )
 
             # Complexity issues
             if metrics.complexity_issues:
@@ -397,11 +412,13 @@ class CodeQualityAnalyzer:
                 if len(metrics.complexity_issues) > 5:
                     panel_content += f"\\n... and {len(metrics.complexity_issues) - 5} more"
 
-                self.console.print(Panel(
-                    panel_content,
-                    title=f"🔄 Complexity Issues ({len(metrics.complexity_issues)})",
-                    border_style="red"
-                ))
+                self.console.print(
+                    Panel(
+                        panel_content,
+                        title=f"🔄 Complexity Issues ({len(metrics.complexity_issues)})",
+                        border_style="red",
+                    )
+                )
 
     def _print_recommendations(self, metrics: QualityMetrics) -> None:
         """Print quality improvement recommendations."""
@@ -410,7 +427,9 @@ class CodeQualityAnalyzer:
         # Docstring recommendations
         if metrics.docstring_coverage < 90:
             missing_count = len(metrics.missing_docstrings)
-            recommendations.append(f"📝 Add docstrings to {missing_count} functions/classes to improve documentation coverage")
+            recommendations.append(
+                f"📝 Add docstrings to {missing_count} functions/classes to improve documentation coverage"
+            )
 
         # Type hint recommendations
         if metrics.type_hint_coverage < 90:
@@ -419,7 +438,9 @@ class CodeQualityAnalyzer:
 
         # Complexity recommendations
         if metrics.complexity_issues:
-            recommendations.append(f"🔄 Refactor {len(metrics.complexity_issues)} complex functions to reduce cyclomatic complexity")
+            recommendations.append(
+                f"🔄 Refactor {len(metrics.complexity_issues)} complex functions to reduce cyclomatic complexity"
+            )
 
         # Code smell recommendations
         if metrics.code_smells:

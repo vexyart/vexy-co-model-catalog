@@ -38,6 +38,7 @@ class TestPerformanceMonitor(unittest.TestCase):
     def tearDown(self):
         """Clean up test environment."""
         import shutil
+
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
     def test_basic_monitoring(self):
@@ -104,7 +105,7 @@ class TestPerformanceMonitor(unittest.TestCase):
 
         assert stats["total_commands"] == 5
         assert stats["successful_commands"] == 3  # 0, 2, 4
-        assert stats["failed_commands"] == 2     # 1, 3
+        assert stats["failed_commands"] == 2  # 1, 3
         assert stats["total_execution_time"] > 0
         assert "commands_by_type" in stats
         assert "resource_usage" in stats
@@ -119,7 +120,7 @@ class TestPerformanceMonitor(unittest.TestCase):
 
         for i in range(2):
             self.monitor.start_monitoring(f"slow_command_{i}")
-            time.sleep(0.5)   # Slow (above 0.3s threshold)
+            time.sleep(0.5)  # Slow (above 0.3s threshold)
             self.monitor.stop_monitoring(success=True)
 
         bottlenecks = self.monitor.identify_bottlenecks(threshold_seconds=0.3)
@@ -190,6 +191,7 @@ class TestPerformanceMonitor(unittest.TestCase):
 
         # Verify file contains valid JSON
         import json
+
         with open(filepath) as f:
             data = json.load(f)
 
@@ -208,9 +210,10 @@ class TestPerformanceDecorators(unittest.TestCase):
     def tearDown(self):
         """Clean up test environment."""
         import shutil
+
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
-    @patch('vexy_co_model_catalog.core.performance.get_performance_monitor')
+    @patch("vexy_co_model_catalog.core.performance.get_performance_monitor")
     def test_performance_monitor_decorator(self, mock_get_monitor):
         """Test performance monitoring decorator."""
         mock_monitor = Mock()
@@ -227,7 +230,7 @@ class TestPerformanceDecorators(unittest.TestCase):
         mock_monitor.start_monitoring.assert_called_once()
         mock_monitor.stop_monitoring.assert_called_once()
 
-    @patch('vexy_co_model_catalog.core.performance.get_performance_monitor')
+    @patch("vexy_co_model_catalog.core.performance.get_performance_monitor")
     def test_performance_monitor_decorator_with_exception(self, mock_get_monitor):
         """Test performance monitoring decorator handles exceptions."""
         mock_monitor = Mock()
@@ -242,10 +245,7 @@ class TestPerformanceDecorators(unittest.TestCase):
             failing_function()
 
         mock_monitor.start_monitoring.assert_called_once()
-        mock_monitor.stop_monitoring.assert_called_once_with(
-            success=False,
-            error_message="ValueError: Test error"
-        )
+        mock_monitor.stop_monitoring.assert_called_once_with(success=False, error_message="ValueError: Test error")
 
     def test_memory_profiling_decorator(self):
         """Test memory profiling decorator."""
@@ -305,6 +305,7 @@ class TestPerformanceIntegration(unittest.TestCase):
     def tearDown(self):
         """Clean up integration test environment."""
         import shutil
+
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
     def test_global_monitor_integration(self):
@@ -370,6 +371,7 @@ class TestPerformanceProfilingCLI(unittest.TestCase):
     def tearDown(self):
         """Clean up CLI test environment."""
         import shutil
+
         shutil.rmtree(self.temp_dir, ignore_errors=True)
 
     def test_cli_performance_stats(self):

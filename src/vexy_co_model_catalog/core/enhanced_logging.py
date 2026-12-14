@@ -502,7 +502,9 @@ class EnhancedErrorRecovery:
 
 
 @contextmanager
-def operation_context(operation_name: str, component: str = "model_catalog", **metadata: Any) -> Generator[ErrorContext, None, None]:
+def operation_context(
+    operation_name: str, component: str = "model_catalog", **metadata: Any
+) -> Generator[ErrorContext, None, None]:
     """Context manager for tracking operations with structured logging."""
     logger_instance = StructuredLogger(component)
     operation_ctx = logger_instance.log_operation_start(operation_name, **metadata)

@@ -164,7 +164,7 @@ class ModelFetcher:
                 data = response.json()
             except json.JSONDecodeError as e:
                 # Enhanced error context with actionable guidance
-                content_preview = response.text[:200] if hasattr(response, 'text') else "<unavailable>"
+                content_preview = response.text[:200] if hasattr(response, "text") else "<unavailable>"
                 error_msg = (
                     f"Invalid JSON response from {provider.name}: {e}. "
                     f"Response preview: {content_preview[:PROGRESS_DISPLAY_THRESHOLD]}{'...' if len(content_preview) > PROGRESS_DISPLAY_THRESHOLD else ''}. "
@@ -173,7 +173,9 @@ class ModelFetcher:
                 )
                 if self._failure_tracker:
                     self._failure_tracker.mark_provider_failed(provider.name, error_msg)
-                logger.error(f"JSON parsing failed for {provider.name}: Response status {response.status_code}, Content-Type: {response.headers.get('content-type', 'unknown')}")
+                logger.error(
+                    f"JSON parsing failed for {provider.name}: Response status {response.status_code}, Content-Type: {response.headers.get('content-type', 'unknown')}"
+                )
                 raise FetchError(error_msg)
 
             # Special handling for chutes provider
@@ -210,23 +212,29 @@ class ModelFetcher:
             # Provide specific guidance based on error type
             recovery_suggestions = []
             if "timeout" in error_details.lower():
-                recovery_suggestions.extend([
-                    "Try increasing timeout with --timeout option",
-                    "Check your internet connection",
-                    "Verify provider endpoint availability"
-                ])
+                recovery_suggestions.extend(
+                    [
+                        "Try increasing timeout with --timeout option",
+                        "Check your internet connection",
+                        "Verify provider endpoint availability",
+                    ]
+                )
             elif "connection" in error_details.lower():
-                recovery_suggestions.extend([
-                    "Verify internet connectivity",
-                    "Check if provider API endpoint is accessible",
-                    "Try again in a few minutes (temporary outage possible)"
-                ])
+                recovery_suggestions.extend(
+                    [
+                        "Verify internet connectivity",
+                        "Check if provider API endpoint is accessible",
+                        "Try again in a few minutes (temporary outage possible)",
+                    ]
+                )
             elif "ssl" in error_details.lower() or "certificate" in error_details.lower():
-                recovery_suggestions.extend([
-                    "Check system time/date accuracy",
-                    "Update certificates: pip install --upgrade certifi",
-                    "Try with --no-verify-ssl if appropriate"
-                ])
+                recovery_suggestions.extend(
+                    [
+                        "Check system time/date accuracy",
+                        "Update certificates: pip install --upgrade certifi",
+                        "Try with --no-verify-ssl if appropriate",
+                    ]
+                )
             else:
                 recovery_suggestions.append("Run with --verbose for detailed debugging information")
 

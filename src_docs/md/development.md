@@ -2,35 +2,35 @@
 
 ## Repository layout
 
-| Path | Content |
-| --- | --- |
-| `src/vexy_co_model_catalog/` | The package |
-| `src/vexy_co_model_catalog/cli.py` | The `CLI` class behind `vmc` |
-| `src/vexy_co_model_catalog/core/provider.py` | Provider table and `ProviderConfig` |
-| `src/vexy_co_model_catalog/core/fetcher.py` | `ModelFetcher`, the HTTP side |
-| `src/vexy_co_model_catalog/core/storage.py` | `StorageManager`, atomic file writes |
-| `src/vexy_co_model_catalog/core/config.py` | aichat, codex and mods snippet generators |
-| `tests/` | pytest suite |
-| `scripts/` | Helper scripts, including the migration assistant |
-| `external/` | The original `dump_models.py` and saved outputs, for comparison |
-| `src_docs/` | Documentation source (this site) |
-| `docs/` | The built documentation site, served by GitHub Pages |
+| Path                                         | Content                                                         |
+| -------------------------------------------- | --------------------------------------------------------------- |
+| `src/vexy_co_model_catalog/`                 | The package                                                     |
+| `src/vexy_co_model_catalog/cli.py`           | The `CLI` class behind `vmc`                                    |
+| `src/vexy_co_model_catalog/core/provider.py` | Provider table and `ProviderConfig`                             |
+| `src/vexy_co_model_catalog/core/fetcher.py`  | `ModelFetcher`, the HTTP side                                   |
+| `src/vexy_co_model_catalog/core/storage.py`  | `StorageManager`, atomic file writes                            |
+| `src/vexy_co_model_catalog/core/config.py`   | aichat, codex and mods snippet generators                       |
+| `tests/`                                     | pytest suite                                                    |
+| `scripts/`                                   | Helper scripts, including the migration assistant               |
+| `external/`                                  | The original `dump_models.py` and saved outputs, for comparison |
+| `src_docs/`                                  | Documentation source (this site)                                |
+| `docs/`                                      | The built documentation site, served by GitHub Pages            |
 
 ## Set up an environment
 
 1. Clone the repository and enter it.
 
-    ```bash
-    git clone https://github.com/vexyart/vexy-co-model-catalog.git
-    cd vexy-co-model-catalog
-    ```
+   ```bash
+   git clone https://github.com/vexyart/vexy-co-model-catalog.git
+   cd vexy-co-model-catalog
+   ```
 
-2. Create a virtual environment and install the package with the test and development extras.
+1. Create a virtual environment and install the package with the test and development extras.
 
-    ```bash
-    uv venv
-    uv pip install -e ".[dev,test]"
-    ```
+   ```bash
+   uv venv
+   uv pip install -e ".[dev,test]"
+   ```
 
 ## Run the tests
 
@@ -93,13 +93,15 @@ The build runs in strict mode, so a broken link or a page missing from the navig
 ## Release
 
 1. Run the relevant tests and `./build.sh` to check the docs, wheel and source archive.
-2. Push the release changes to the default branch.
-3. With `gh` authenticated, dispatch the Release workflow:
 
-    ```bash
-    ./publish.sh           # next patch tag
-    ./publish.sh v1.4.0    # explicit tag
-    ```
+1. Push the release changes to the default branch.
+
+1. With `gh` authenticated, dispatch the Release workflow:
+
+   ```bash
+   ./publish.sh           # next patch tag
+   ./publish.sh v1.4.0    # explicit tag
+   ```
 
 The script dispatches `.github/workflows/release.yml` on the remote default branch. The workflow creates the requested tag there if needed, builds from the tag, attaches the distributions to a GitHub release and publishes them to PyPI using Trusted Publishing (OIDC). Pushing a `vMAJOR.MINOR.PATCH` tag also triggers the workflow.
 

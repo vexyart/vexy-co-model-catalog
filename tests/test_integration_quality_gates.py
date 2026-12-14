@@ -38,9 +38,9 @@ class TestSystemPerformanceQualityGates:
         """Ensure CLI commands meet response time standards."""
         # Performance benchmarks for critical commands
         performance_standards = {
-            'version': 0.5,    # Should be very fast
-            'providers': 2.0,  # May need to load provider data
-            'stats': 1.0,      # Lightweight statistics
+            "version": 0.5,  # Should be very fast
+            "providers": 2.0,  # May need to load provider data
+            "stats": 1.0,  # Lightweight statistics
         }
 
         for command, max_time in performance_standards.items():
@@ -48,19 +48,18 @@ class TestSystemPerformanceQualityGates:
 
             try:
                 # Execute command through CLI
-                if command == 'version':
+                if command == "version":
                     self.cli.version()
-                elif command == 'providers':
+                elif command == "providers":
                     self.cli.providers()
-                elif command == 'stats':
+                elif command == "stats":
                     self.cli.stats()
                 # Skip health command due to method signature complexity
 
                 execution_time = time.time() - start_time
 
                 assert execution_time < max_time, (
-                    f"{command} command exceeded quality gate: "
-                    f"{execution_time:.3f}s > {max_time}s"
+                    f"{command} command exceeded quality gate: {execution_time:.3f}s > {max_time}s"
                 )
 
             except Exception as e:
@@ -86,10 +85,7 @@ class TestSystemPerformanceQualityGates:
         memory_increase = final_memory - initial_memory
 
         # Quality gate: memory increase should be reasonable
-        assert memory_increase < 100.0, (
-            f"Memory consumption exceeded quality gate: "
-            f"{memory_increase:.1f}MB increase"
-        )
+        assert memory_increase < 100.0, f"Memory consumption exceeded quality gate: {memory_increase:.1f}MB increase"
 
     def test_cpu_usage_quality_gate(self):
         """Ensure CPU usage patterns are reasonable."""
@@ -107,13 +103,9 @@ class TestSystemPerformanceQualityGates:
         operation_duration = end_time - start_time
 
         # Quality gates
-        assert operation_duration < 10.0, (
-            f"Operations took too long: {operation_duration:.3f}s"
-        )
+        assert operation_duration < 10.0, f"Operations took too long: {operation_duration:.3f}s"
         # CPU usage should be reasonable (allow some variation in CI)
-        assert cpu_percent_after < 80.0, (
-            f"CPU usage too high: {cpu_percent_after:.1f}%"
-        )
+        assert cpu_percent_after < 80.0, f"CPU usage too high: {cpu_percent_after:.1f}%"
 
     def test_concurrent_operation_stability(self):
         """Test system stability under concurrent load."""
@@ -166,9 +158,7 @@ class TestSystemReliabilityQualityGates:
     async def test_system_health_quality_gate(self):
         """Ensure system health meets production standards."""
         # Run comprehensive diagnostics
-        diagnostic_result = await self.reliability_hardening.run_comprehensive_diagnostics(
-            ReliabilityLevel.STANDARD
-        )
+        diagnostic_result = await self.reliability_hardening.run_comprehensive_diagnostics(ReliabilityLevel.STANDARD)
 
         # Calculate health metrics
         total_checks = diagnostic_result["total_checks"]
@@ -180,19 +170,17 @@ class TestSystemReliabilityQualityGates:
         # Quality gates
         assert total_checks >= 8, f"Insufficient diagnostic coverage: {total_checks} checks"
         assert health_percentage >= 75.0, (
-            f"System health below quality gate: {health_percentage:.1f}% "
-            f"({passed_checks}/{total_checks} passed)"
+            f"System health below quality gate: {health_percentage:.1f}% ({passed_checks}/{total_checks} passed)"
         )
 
         # Check for critical failures
         critical_failures = [
-            diag for diag in diagnostic_result["diagnostics"]
+            diag
+            for diag in diagnostic_result["diagnostics"]
             if diag["status"] == "failed" and "critical" in diag.get("category", "").lower()
         ]
 
-        assert len(critical_failures) == 0, (
-            f"Critical system failures detected: {critical_failures}"
-        )
+        assert len(critical_failures) == 0, f"Critical system failures detected: {critical_failures}"
 
     def test_error_handling_robustness(self):
         """Test error handling robustness across different scenarios."""
@@ -222,8 +210,7 @@ class TestSystemReliabilityQualityGates:
         error_handling_rate = handled_errors / total_scenarios * 100
 
         assert error_handling_rate >= 80.0, (
-            f"Error handling below quality gate: {error_handling_rate:.1f}% "
-            f"Unhandled: {unhandled_exceptions}"
+            f"Error handling below quality gate: {error_handling_rate:.1f}% Unhandled: {unhandled_exceptions}"
         )
 
     def test_resource_cleanup_quality_gate(self):
@@ -254,14 +241,8 @@ class TestSystemReliabilityQualityGates:
         thread_leak = final_threads - initial_threads
 
         # Quality gates for resource leaks
-        assert file_leak <= 5, (
-            f"Potential file handle leak: {file_leak} files "
-            f"({initial_files} -> {final_files})"
-        )
-        assert thread_leak <= 2, (
-            f"Potential thread leak: {thread_leak} threads "
-            f"({initial_threads} -> {final_threads})"
-        )
+        assert file_leak <= 5, f"Potential file handle leak: {file_leak} files ({initial_files} -> {final_files})"
+        assert thread_leak <= 2, f"Potential thread leak: {thread_leak} threads ({initial_threads} -> {final_threads})"
 
 
 class TestMonitoringSystemQualityGates:
@@ -282,24 +263,20 @@ class TestMonitoringSystemQualityGates:
         ]
 
         for metric_name, value, labels in test_metrics:
-            self.monitoring_system.record_command_performance(
-                metric_name, value, True, **labels
-            )
+            self.monitoring_system.record_command_performance(metric_name, value, True, **labels)
 
         # Verify data accuracy
         for metric_name, expected_value, labels in test_metrics:
             # Get the latest recorded value
             metrics = self.monitoring_system.metric_collector.get_metrics(
-                f"command_performance_{metric_name}",
-                self.monitoring_system.metric_collector.MetricType.TIMER
+                f"command_performance_{metric_name}", self.monitoring_system.metric_collector.MetricType.TIMER
             )
 
             if metrics:  # May be empty due to internal naming
                 latest_metric = metrics[-1]
                 # Value should match within reasonable precision
                 assert abs(latest_metric.value - expected_value) < 0.1, (
-                    f"Metric accuracy failed for {metric_name}: "
-                    f"expected {expected_value}, got {latest_metric.value}"
+                    f"Metric accuracy failed for {metric_name}: expected {expected_value}, got {latest_metric.value}"
                 )
 
     def test_monitoring_system_performance_quality_gate(self):
@@ -308,25 +285,19 @@ class TestMonitoringSystemQualityGates:
 
         # Record many metrics quickly
         for i in range(100):
-            self.monitoring_system.record_command_performance(
-                f"test_metric_{i % 10}", float(i), i % 2 == 0
-            )
+            self.monitoring_system.record_command_performance(f"test_metric_{i % 10}", float(i), i % 2 == 0)
 
         monitoring_overhead = time.time() - start_time
 
         # Quality gate: monitoring overhead should be minimal
-        assert monitoring_overhead < 1.0, (
-            f"Monitoring overhead too high: {monitoring_overhead:.3f}s for 100 metrics"
-        )
+        assert monitoring_overhead < 1.0, f"Monitoring overhead too high: {monitoring_overhead:.3f}s for 100 metrics"
 
     def test_monitoring_data_retention_quality_gate(self):
         """Test monitoring data retention and cleanup."""
         # Record metrics with different patterns
         time.time()
         for i in range(20):
-            self.monitoring_system.record_command_performance(
-                "retention_test", float(i), True
-            )
+            self.monitoring_system.record_command_performance("retention_test", float(i), True)
 
         # Get recorded metrics
         all_metrics = self.monitoring_system.metric_collector.get_metric_names()
@@ -338,7 +309,7 @@ class TestMonitoringSystemQualityGates:
         # Test cleanup doesn't break system
         try:
             # Simulate cleanup (if available)
-            if hasattr(self.monitoring_system, 'cleanup_old_data'):
+            if hasattr(self.monitoring_system, "cleanup_old_data"):
                 self.monitoring_system.cleanup_old_data()
         except Exception as e:
             pytest.fail(f"Cleanup operation failed: {e}")
@@ -382,9 +353,7 @@ class TestIntegrationQualityAssurance:
         # Each step should complete reasonably quickly
         for step_name, duration in workflow_steps:
             max_step_time = 3.0 if step_name != "version" else 1.0
-            assert duration < max_step_time, (
-                f"Step '{step_name}' too slow: {duration:.3f}s > {max_step_time}s"
-            )
+            assert duration < max_step_time, f"Step '{step_name}' too slow: {duration:.3f}s > {max_step_time}s"
 
     def test_production_readiness_quality_gate(self):
         """Comprehensive production readiness assessment."""
@@ -463,9 +432,7 @@ class TestIntegrationQualityAssurance:
                     operation()
                     op_time = time.time() - op_start
                     stress_results["operations_completed"] += 1
-                    stress_results["max_response_time"] = max(
-                        stress_results["max_response_time"], op_time
-                    )
+                    stress_results["max_response_time"] = max(stress_results["max_response_time"], op_time)
                 except Exception:
                     stress_results["errors_encountered"] += 1
 
@@ -481,8 +448,7 @@ class TestIntegrationQualityAssurance:
         )
 
         assert stress_results["max_response_time"] < 5.0, (
-            f"Maximum response time exceeded quality gate: "
-            f"{stress_results['max_response_time']:.3f}s"
+            f"Maximum response time exceeded quality gate: {stress_results['max_response_time']:.3f}s"
         )
 
         assert stress_results["total_time"] < 30.0, (

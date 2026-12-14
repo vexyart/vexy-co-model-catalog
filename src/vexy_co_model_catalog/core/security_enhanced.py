@@ -20,9 +20,9 @@ from vexy_co_model_catalog.core.security import get_protector, mask_text_for_log
 
 # Security constants for file permission validation
 SAFE_FILE_PERMISSIONS = 0o644  # rw-r--r--
-SAFE_DIR_PERMISSIONS = 0o755   # rwxr-xr-x
+SAFE_DIR_PERMISSIONS = 0o755  # rwxr-xr-x
 SECURE_FILE_PERMISSIONS = 0o600  # rw-------
-SECURE_DIR_PERMISSIONS = 0o700   # rwx------
+SECURE_DIR_PERMISSIONS = 0o700  # rwx------
 
 
 class EnhancedSecurityValidator:
@@ -71,8 +71,9 @@ class EnhancedSecurityValidator:
                 return False
 
             # Check for executable files that shouldn't be
-            if (file_path.suffix in {'.json', '.yaml', '.yml', '.toml', '.txt', '.md'}
-                and octal_perms & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)):
+            if file_path.suffix in {".json", ".yaml", ".yml", ".toml", ".txt", ".md"} and octal_perms & (
+                stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH
+            ):
                 logger.warning(f"SECURITY: Config file {file_path} is executable ({current_perms})")
                 return False
 
@@ -98,8 +99,8 @@ class EnhancedSecurityValidator:
             parsed = urlparse(url)
 
             # Require HTTPS except for allowed localhost
-            if parsed.scheme != 'https':
-                if parsed.scheme == 'http' and allow_localhost and parsed.hostname in ('localhost', '127.0.0.1'):
+            if parsed.scheme != "https":
+                if parsed.scheme == "http" and allow_localhost and parsed.hostname in ("localhost", "127.0.0.1"):
                     logger.debug(f"Allowing HTTP localhost URL: {mask_text_for_logs(url)}")
                 else:
                     logger.warning(f"SECURITY: Non-HTTPS URL detected: {mask_text_for_logs(url)}")
@@ -109,17 +110,17 @@ class EnhancedSecurityValidator:
             if parsed.hostname:
                 hostname_lower = parsed.hostname.lower()
                 suspicious_patterns = [
-                    'metadata',  # Cloud metadata services
-                    'internal',
-                    'private',
-                    '169.254',   # AWS metadata IP
-                    '10.',       # Private IP ranges (basic check)
-                    '192.168',   # Private IP ranges (basic check)
+                    "metadata",  # Cloud metadata services
+                    "internal",
+                    "private",
+                    "169.254",  # AWS metadata IP
+                    "10.",  # Private IP ranges (basic check)
+                    "192.168",  # Private IP ranges (basic check)
                 ]
 
                 for pattern in suspicious_patterns:
                     if pattern in hostname_lower:
-                        if not (allow_localhost and pattern in ('127.0.0.1', 'localhost')):
+                        if not (allow_localhost and pattern in ("127.0.0.1", "localhost")):
                             logger.warning(f"SECURITY: Potentially unsafe hostname: {mask_text_for_logs(url)}")
                             return False
 
@@ -158,9 +159,9 @@ class EnhancedSecurityValidator:
 
         # Pattern validation for known providers
         provider_patterns = {
-            'openai': r'^sk-[a-zA-Z0-9]{20,}$',
-            'anthropic': r'^ant-[a-zA-Z0-9_-]{40,}$',
-            'groq': r'^gsk_[a-zA-Z0-9]{50,}$',
+            "openai": r"^sk-[a-zA-Z0-9]{20,}$",
+            "anthropic": r"^ant-[a-zA-Z0-9_-]{40,}$",
+            "groq": r"^gsk_[a-zA-Z0-9]{50,}$",
         }
 
         if provider_name.lower() in provider_patterns:
@@ -170,12 +171,12 @@ class EnhancedSecurityValidator:
                 return False
 
         # Check for common issues
-        if api_key.startswith((' ', '\t')) or api_key.endswith((' ', '\t')):
+        if api_key.startswith((" ", "\t")) or api_key.endswith((" ", "\t")):
             logger.warning(f"SECURITY: API key for {provider_name} has leading/trailing whitespace")
             return False
 
         # Check for placeholder values
-        placeholder_indicators = ['your_api_key', 'replace_me', 'placeholder', 'example']
+        placeholder_indicators = ["your_api_key", "replace_me", "placeholder", "example"]
         if any(indicator in api_key.lower() for indicator in placeholder_indicators):
             logger.warning(f"SECURITY: API key for {provider_name} appears to be a placeholder")
             return False
@@ -204,7 +205,7 @@ class EnhancedSecurityValidator:
             file_path.parent.chmod(dir_perms)
 
             # Write file content
-            with file_path.open('w', encoding='utf-8') as f:
+            with file_path.open("w", encoding="utf-8") as f:
                 f.write(content)
 
             # Set file permissions
@@ -230,12 +231,7 @@ class EnhancedSecurityValidator:
         Returns:
             dict: Security validation report
         """
-        report = {
-            "overall_status": "secure",
-            "issues": [],
-            "warnings": [],
-            "recommendations": []
-        }
+        report = {"overall_status": "secure", "issues": [], "warnings": [], "recommendations": []}
 
         # Check file creation mask
         try:

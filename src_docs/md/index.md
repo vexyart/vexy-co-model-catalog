@@ -9,12 +9,12 @@ You give the tool a provider name, for example `openai`, and an API key in the e
 The tool then:
 
 1. Looks up the provider in its built-in table of 40 providers. The table holds the provider type, the API key variable and the variable that holds the base URL.
-2. Sends one `GET` request to `<base URL>/models` with the right authentication header (`Authorization: Bearer …` for OpenAI-compatible APIs, `x-api-key` for Anthropic).
-3. Sorts the response by model ID.
-4. Writes two files into the current directory:
-    - `config/json/models_openai.json` — the full response, sorted.
-    - `config/txt/models_openai.txt` — one model ID per line.
-5. Records the result in `models/extra/failed_providers.json`, so a later run can skip providers that are failing.
+1. Sends one `GET` request to `<base URL>/models` with the right authentication header (`Authorization: Bearer …` for OpenAI-compatible APIs, `x-api-key` for Anthropic).
+1. Sorts the response by model ID.
+1. Writes two files into the current directory:
+   - `config/json/models_openai.json` — the full response, sorted.
+   - `config/txt/models_openai.txt` — one model ID per line.
+1. Records the result in `models/extra/failed_providers.json`, so a later run can skip providers that are failing.
 
 ```bash
 export OPENAI_API_KEY="sk-..."
@@ -37,18 +37,18 @@ Fetch Complete: 1 successful, 0 failed, 0 skipped
 
 ## Where to go next
 
-| If you want to… | Read |
-| --- | --- |
-| Install the tool | [Installation](installation.md) |
-| Fetch your first catalog | [Quick start](quickstart.md) |
-| Look up a command or flag | [CLI reference](cli.md) |
-| See which providers exist and which variables they read | [Providers](providers.md) |
-| Understand the files the tool writes | [Output files](output-files.md) |
-| Control logging, analytics and caching | [Configuration](configuration.md) |
-| Call the library from Python | [Python API](python-api.md) |
-| Move from `dump_models.py` | [Migrating from dump_models.py](migration.md) |
-| Fix a problem | [Troubleshooting](troubleshooting.md) |
-| Work on the code | [Development](development.md) |
+| If you want to…                                         | Read                                          |
+| ------------------------------------------------------- | --------------------------------------------- |
+| Install the tool                                        | [Installation](installation.md)               |
+| Fetch your first catalog                                | [Quick start](quickstart.md)                  |
+| Look up a command or flag                               | [CLI reference](cli.md)                       |
+| See which providers exist and which variables they read | [Providers](providers.md)                     |
+| Understand the files the tool writes                    | [Output files](output-files.md)               |
+| Control logging, analytics and caching                  | [Configuration](configuration.md)             |
+| Call the library from Python                            | [Python API](python-api.md)                   |
+| Move from `dump_models.py`                              | [Migrating from dump_models.py](migration.md) |
+| Fix a problem                                           | [Troubleshooting](troubleshooting.md)         |
+| Work on the code                                        | [Development](development.md)                 |
 
 ## Status
 

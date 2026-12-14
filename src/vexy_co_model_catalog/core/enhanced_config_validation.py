@@ -56,7 +56,7 @@ class FallbackSource(Enum):
 
 
 # Configuration repair confidence thresholds
-CONFIG_REPAIR_MODERATE_CONFIDENCE = 0.7   # Confidence threshold for moderate repair strategy
+CONFIG_REPAIR_MODERATE_CONFIDENCE = 0.7  # Confidence threshold for moderate repair strategy
 CONFIG_REPAIR_CONSERVATIVE_CONFIDENCE = 0.9  # Confidence threshold for conservative repair strategy
 
 

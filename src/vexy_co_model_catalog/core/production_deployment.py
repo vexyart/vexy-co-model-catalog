@@ -116,6 +116,7 @@ class ProductionDeploymentManager:
 
     def _setup_global_exception_handler(self) -> None:
         """Set up global exception handler for uncaught exceptions."""
+
         def exception_handler(exc_type: Any, exc_value: Any, exc_traceback: Any) -> None:
             if issubclass(exc_type, KeyboardInterrupt):
                 # Allow KeyboardInterrupt to work normally
@@ -123,15 +124,9 @@ class ProductionDeploymentManager:
                 return
 
             # Handle all other uncaught exceptions
-            logger.critical(
-                "Uncaught exception",
-                exc_info=(exc_type, exc_value, exc_traceback)
-            )
+            logger.critical("Uncaught exception", exc_info=(exc_type, exc_value, exc_traceback))
 
-            handle_critical_error(
-                exc_value,
-                context="uncaught exception in main thread"
-            )
+            handle_critical_error(exc_value, context="uncaught exception in main thread")
 
         sys.excepthook = exception_handler
 
@@ -145,9 +140,9 @@ class ProductionDeploymentManager:
 
         # Determine overall health
         healthy = (
-            error_summary["critical_errors"] == 0 and
-            system_status["system_healthy"] and
-            len(system_status["degraded_services"]) == 0
+            error_summary["critical_errors"] == 0
+            and system_status["system_healthy"]
+            and len(system_status["degraded_services"]) == 0
         )
 
         return {
@@ -266,7 +261,7 @@ def check_production_readiness() -> dict[str, Any]:
         "ready": readiness_score >= 0.8,  # 80% of checks must pass
         "score": readiness_score,
         "checks": checks,
-        "recommendations": _get_readiness_recommendations(checks)
+        "recommendations": _get_readiness_recommendations(checks),
     }
 
 
@@ -299,8 +294,7 @@ def get_production_metrics() -> dict[str, Any]:
         "health_status": health_status,
         "log_directory": str(manager.log_directory),
         "log_files": [
-            f.name for f in manager.log_directory.glob("*.log")
-            if f.is_file() and manager.log_directory.exists()
+            f.name for f in manager.log_directory.glob("*.log") if f.is_file() and manager.log_directory.exists()
         ],
         "memory_usage": _get_memory_usage(),
         "disk_usage": _get_disk_usage(manager.log_directory),

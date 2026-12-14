@@ -93,15 +93,15 @@ HTTP_TOO_MANY_REQUESTS = 429
 PARTS_COUNT_FOR_MODELS_FILE = 2
 MAX_RECOMMENDATIONS_DISPLAY = 5
 CACHE_HIT_RATE_EXCELLENT = 80  # Green status threshold
-CACHE_HIT_RATE_GOOD = 50       # Yellow status threshold
-MEMORY_USAGE_HIGH = 80         # MB threshold for high memory warning
-CPU_USAGE_CRITICAL = 90        # % threshold for critical CPU usage
-CPU_USAGE_WARNING = 70         # % threshold for CPU warning
-MEMORY_USAGE_CRITICAL = 90     # % threshold for critical memory usage
-DISK_USAGE_CRITICAL = 95       # % threshold for critical disk usage (red status)
-DISK_USAGE_WARNING = 85        # % threshold for warning disk usage (yellow status)
-RESPONSE_TIME_CRITICAL = 10000 # ms threshold for critical response time (red status)
-RESPONSE_TIME_WARNING = 3000   # ms threshold for warning response time (yellow status)
+CACHE_HIT_RATE_GOOD = 50  # Yellow status threshold
+MEMORY_USAGE_HIGH = 80  # MB threshold for high memory warning
+CPU_USAGE_CRITICAL = 90  # % threshold for critical CPU usage
+CPU_USAGE_WARNING = 70  # % threshold for CPU warning
+MEMORY_USAGE_CRITICAL = 90  # % threshold for critical memory usage
+DISK_USAGE_CRITICAL = 95  # % threshold for critical disk usage (red status)
+DISK_USAGE_WARNING = 85  # % threshold for warning disk usage (yellow status)
+RESPONSE_TIME_CRITICAL = 10000  # ms threshold for critical response time (red status)
+RESPONSE_TIME_WARNING = 3000  # ms threshold for warning response time (yellow status)
 
 # Performance and display thresholds
 MIN_RELIABILITY_THRESHOLD = 2
@@ -112,35 +112,35 @@ PERFORMANCE_EXCELLENT_THRESHOLD = 90
 PERFORMANCE_GOOD_THRESHOLD = 70
 
 # Display and pagination constants
-MAX_ALIASES_SHORT_DISPLAY = 3          # Maximum short aliases to display
-MIN_COLUMN_WIDTH_COMMAND = 15          # Minimum width for command column
-MIN_COLUMN_WIDTH_ALIASES = 30          # Minimum width for aliases column
-MIN_COLUMN_WIDTH_USAGE = 35            # Minimum width for usage column
-MAX_URL_DISPLAY_WIDTH = 40             # Maximum width for URL display
-DEFAULT_MAX_CONCURRENCY = 8            # Default max concurrent operations
-MAX_MODEL_LIMIT_CONFIG = 5             # Maximum models for config generation
-MAX_INPUT_TOKENS_DEFAULT = 8192        # Default max input tokens for models
-MAX_OUTPUT_TOKENS_DEFAULT = 4096       # Default max output tokens for models
+MAX_ALIASES_SHORT_DISPLAY = 3  # Maximum short aliases to display
+MIN_COLUMN_WIDTH_COMMAND = 15  # Minimum width for command column
+MIN_COLUMN_WIDTH_ALIASES = 30  # Minimum width for aliases column
+MIN_COLUMN_WIDTH_USAGE = 35  # Minimum width for usage column
+MAX_URL_DISPLAY_WIDTH = 40  # Maximum width for URL display
+DEFAULT_MAX_CONCURRENCY = 8  # Default max concurrent operations
+MAX_MODEL_LIMIT_CONFIG = 5  # Maximum models for config generation
+MAX_INPUT_TOKENS_DEFAULT = 8192  # Default max input tokens for models
+MAX_OUTPUT_TOKENS_DEFAULT = 4096  # Default max output tokens for models
 
 # Failure and error thresholds
 CIRCUIT_BREAKER_FAILURE_THRESHOLD = 5  # Failures needed to open circuit breaker
-DEFAULT_CLEANUP_DAYS = 30              # Default days for cleanup operations
-SIGNIFICANT_PERFORMANCE_CHANGE = 20    # % change considered significant
-MODERATE_PERFORMANCE_CHANGE = 10       # % change considered moderate
-MINOR_PERFORMANCE_CHANGE = 5           # % change considered minor
-MONITORING_INTERVAL_SECONDS = 300      # Default monitoring interval (5 minutes)
-RULE_EVALUATION_INTERVAL = 30          # Alert rules evaluation interval
+DEFAULT_CLEANUP_DAYS = 30  # Default days for cleanup operations
+SIGNIFICANT_PERFORMANCE_CHANGE = 20  # % change considered significant
+MODERATE_PERFORMANCE_CHANGE = 10  # % change considered moderate
+MINOR_PERFORMANCE_CHANGE = 5  # % change considered minor
+MONITORING_INTERVAL_SECONDS = 300  # Default monitoring interval (5 minutes)
+RULE_EVALUATION_INTERVAL = 30  # Alert rules evaluation interval
 
 # Display limits for lists and results
-MAX_SAMPLE_MODELS_DISPLAY = 3          # Maximum sample models to show
-MAX_RECENT_EVENTS_DISPLAY = 10         # Maximum recent events to show
-MAX_COMMANDS_HISTORY_DISPLAY = 20      # Maximum command history to show
-MAX_ALERTS_DISPLAY = 10                # Maximum alerts to display
-MAX_CRITICAL_RESULTS_DISPLAY = 3       # Maximum critical results to show
-MAX_RECOMMENDATIONS_SHORT = 2          # Maximum short recommendations to show
-ALERT_THRESHOLD_PERFORMANCE_CHANGE = 15 # % change threshold for alerts
-ALERT_TABLE_COLUMN_WIDTH = 10          # Width for alert table columns
-MIN_METRICS_FOR_INSIGHTS = 5           # Minimum metrics needed for performance insights
+MAX_SAMPLE_MODELS_DISPLAY = 3  # Maximum sample models to show
+MAX_RECENT_EVENTS_DISPLAY = 10  # Maximum recent events to show
+MAX_COMMANDS_HISTORY_DISPLAY = 20  # Maximum command history to show
+MAX_ALERTS_DISPLAY = 10  # Maximum alerts to display
+MAX_CRITICAL_RESULTS_DISPLAY = 3  # Maximum critical results to show
+MAX_RECOMMENDATIONS_SHORT = 2  # Maximum short recommendations to show
+ALERT_THRESHOLD_PERFORMANCE_CHANGE = 15  # % change threshold for alerts
+ALERT_TABLE_COLUMN_WIDTH = 10  # Width for alert table columns
+MIN_METRICS_FOR_INSIGHTS = 5  # Minimum metrics needed for performance insights
 
 console = Console()
 
@@ -880,12 +880,7 @@ class CLI:
                                 logger.debug(f"  Config warning: {issue.message}")
 
             except Exception as e:
-                {
-                    'tool': tool,
-                    'provider': provider.name,
-                    'error_type': type(e).__name__,
-                    'error_msg': str(e)
-                }
+                {"tool": tool, "provider": provider.name, "error_type": type(e).__name__, "error_msg": str(e)}
 
                 # Provide specific recovery guidance based on error type
                 if isinstance(e, PermissionError):
@@ -1411,7 +1406,7 @@ class CLI:
         # Calculate source subdirectories based on source_dir parameter
         json_subdir = f"{source_dir}_json" if source_dir != "config" else "config_json"
         txt_subdir = f"{source_dir}_txt" if source_dir != "config" else "config_txt"
-        
+
         # Parse provider list
         if providers == "all" or not providers:
             # Find all existing model files in the specified source directory structure
@@ -1512,7 +1507,9 @@ class CLI:
         # Summary
         operation_past = "copied" if copy_files else "linked"
         success_count = len(provider_list) - failed_count
-        operation_message = f"\n[bold]{operation_past.title()} {linked_count} files for {success_count} providers[/bold]"
+        operation_message = (
+            f"\n[bold]{operation_past.title()} {linked_count} files for {success_count} providers[/bold]"
+        )
         console.print(operation_message)
 
         if failed_count > 0:
@@ -1772,7 +1769,7 @@ class CLI:
                     console.print(f"  {i}. {rec}")
 
                 if len(report["recommendations"]) > MAX_RECOMMENDATIONS_DISPLAY:
-                    remaining_count = len(report['recommendations']) - MAX_RECOMMENDATIONS_DISPLAY
+                    remaining_count = len(report["recommendations"]) - MAX_RECOMMENDATIONS_DISPLAY
                     console.print(f"[dim]  ... and {remaining_count} more recommendations[/dim]")
 
             # Display quick fixes
@@ -1849,7 +1846,9 @@ class CLI:
             total_entries += stats["entry_count"]
 
             hit_rate = stats["hit_rate_percent"]
-            hit_status = "🟢" if hit_rate > CACHE_HIT_RATE_EXCELLENT else "🟡" if hit_rate > CACHE_HIT_RATE_GOOD else "🔴"
+            hit_status = (
+                "🟢" if hit_rate > CACHE_HIT_RATE_EXCELLENT else "🟡" if hit_rate > CACHE_HIT_RATE_GOOD else "🔴"
+            )
 
             stats_table.add_row(
                 cache_name,
@@ -1904,12 +1903,12 @@ class CLI:
         console.print(f"[green]✅ Cleared {total_cleared} cache entries for provider '{provider_name}'[/green]")
 
     def integrity(
-        self, 
-        action: str = "report", 
-        *, 
-        verify_all: bool = False, 
-        repair: bool = False, 
-        cleanup_days: int = DEFAULT_CLEANUP_DAYS
+        self,
+        action: str = "report",
+        *,
+        verify_all: bool = False,
+        repair: bool = False,
+        cleanup_days: int = DEFAULT_CLEANUP_DAYS,
     ) -> None:
         """
         Manage data integrity with checksums, corruption detection, and automatic repair.
@@ -2112,12 +2111,20 @@ class CLI:
 
         # System resources
         cpu_status = (
-            "🔴" if metrics.get("cpu_percent", 0) > CPU_USAGE_CRITICAL else "🟡" if metrics.get("cpu_percent", 0) > CPU_USAGE_WARNING else "🟢"
+            "🔴"
+            if metrics.get("cpu_percent", 0) > CPU_USAGE_CRITICAL
+            else "🟡"
+            if metrics.get("cpu_percent", 0) > CPU_USAGE_WARNING
+            else "🟢"
         )
         metrics_table.add_row("CPU Usage", f"{metrics.get('cpu_percent', 0):.1f}%", cpu_status)
 
         memory_status = (
-            "🔴" if metrics.get("memory_percent", 0) > MEMORY_USAGE_CRITICAL else "🟡" if metrics.get("memory_percent", 0) > MEMORY_USAGE_HIGH else "🟢"
+            "🔴"
+            if metrics.get("memory_percent", 0) > MEMORY_USAGE_CRITICAL
+            else "🟡"
+            if metrics.get("memory_percent", 0) > MEMORY_USAGE_HIGH
+            else "🟢"
         )
         metrics_table.add_row("Memory Usage", f"{metrics.get('memory_percent', 0):.1f}%", memory_status)
 
@@ -2355,7 +2362,9 @@ class CLI:
         history_table.add_column("Network", style="cyan")
 
         # Show last 20 commands
-        recent_metrics = sorted(self.performance_monitor.metrics, key=lambda m: m.start_time, reverse=True)[:MAX_COMMANDS_HISTORY_DISPLAY]
+        recent_metrics = sorted(self.performance_monitor.metrics, key=lambda m: m.start_time, reverse=True)[
+            :MAX_COMMANDS_HISTORY_DISPLAY
+        ]
 
         for metric in recent_metrics:
             status = "✅" if metric.success else "❌"
@@ -2438,15 +2447,13 @@ class CLI:
         status_table.add_column("Details")
 
         status_table.add_row(
-            "Overall Health",
-            "✅ Healthy" if health_status["healthy"] else "⚠️ Degraded",
-            health_status["status"]
+            "Overall Health", "✅ Healthy" if health_status["healthy"] else "⚠️ Degraded", health_status["status"]
         )
 
         status_table.add_row(
             "Initialization",
             "✅ Ready" if health_status["initialized"] else "❌ Not Ready",
-            "Production environment initialized" if health_status["initialized"] else "Call production_init first"
+            "Production environment initialized" if health_status["initialized"] else "Call production_init first",
         )
 
         # Error summary
@@ -2454,7 +2461,7 @@ class CLI:
         status_table.add_row(
             "Error Count",
             f"🔄 {error_summary.get('total_errors', 0)}",
-            f"Critical: {error_summary.get('critical_errors', 0)}"
+            f"Critical: {error_summary.get('critical_errors', 0)}",
         )
 
         # System status
@@ -2463,14 +2470,10 @@ class CLI:
         status_table.add_row(
             "Service Health",
             "✅ All Operational" if not degraded_services else f"⚠️ {len(degraded_services)} Degraded",
-            ", ".join(degraded_services) if degraded_services else "All services running normally"
+            ", ".join(degraded_services) if degraded_services else "All services running normally",
         )
 
-        status_table.add_row(
-            "Log Directory",
-            "📁 Available",
-            health_status.get("log_directory", "Unknown")
-        )
+        status_table.add_row("Log Directory", "📁 Available", health_status.get("log_directory", "Unknown"))
 
         console.print(status_table)
 
@@ -2595,6 +2598,7 @@ class CLI:
             level: Diagnostic level (basic, standard, enterprise, critical)
             auto_fix: Apply automatic fixes where available
         """
+
         async def run_diagnostics() -> None:
             reliability_hardening = get_production_reliability_hardening()
 
@@ -2629,7 +2633,9 @@ class CLI:
                 # Recommendations
                 critical_issues = summary.get("critical_tests", 0)
                 if critical_issues > 0:
-                    console.print(f"\n[bold red]⚠️  {critical_issues} critical issues must be resolved before production[/bold red]")
+                    console.print(
+                        f"\n[bold red]⚠️  {critical_issues} critical issues must be resolved before production[/bold red]"
+                    )
                 else:
                     console.print("\n[bold green]✅ System appears ready for production deployment[/bold green]")
 
@@ -2644,6 +2650,7 @@ class CLI:
             continuous: Run continuous health monitoring
             interval: Check interval in seconds for continuous mode
         """
+
         async def run_health_monitoring() -> None:
             reliability_hardening = get_production_reliability_hardening()
 
@@ -2666,13 +2673,17 @@ class CLI:
                             status_colors = {"healthy": "green", "warning": "yellow", "critical": "red"}
                             color = status_colors.get(overall_status.value if overall_status else "unknown", "white")
 
-                            console.print(f"[{color}]Health Score: {health_score:.1f}% ({overall_status.value if overall_status else 'unknown'})[/{color}]")
+                            console.print(
+                                f"[{color}]Health Score: {health_score:.1f}% ({overall_status.value if overall_status else 'unknown'})[/{color}]"
+                            )
 
                             # Show critical issues only in continuous mode
                             critical_results = [r for r in summary.get("results", []) if r.status.value == "critical"]
                             if critical_results:
                                 console.print(f"[red]❌ {len(critical_results)} critical issues detected[/red]")
-                                for result in critical_results[:MAX_CRITICAL_RESULTS_DISPLAY]:  # Show first critical results
+                                for result in critical_results[
+                                    :MAX_CRITICAL_RESULTS_DISPLAY
+                                ]:  # Show first critical results
                                     console.print(f"  • {result.component}: {result.message}")
 
                             await asyncio.sleep(interval)
@@ -2749,7 +2760,9 @@ class CLI:
 
         if not metrics:
             console.print("[yellow]No metrics data available yet.[/yellow]")
-            console.print("[dim]Start using the tool to collect metrics, or run 'vexy monitor --start' for background collection.[/dim]")
+            console.print(
+                "[dim]Start using the tool to collect metrics, or run 'vexy monitor --start' for background collection.[/dim]"
+            )
             return
 
         # Create metrics table
@@ -2787,13 +2800,7 @@ class CLI:
             # Simple trend indicator (would be enhanced with actual trend analysis)
             trend_icon = "🔄"  # Placeholder
 
-            metrics_table.add_row(
-                metric_key,
-                current_str,
-                metric_type,
-                stats_str,
-                trend_icon
-            )
+            metrics_table.add_row(metric_key, current_str, metric_type, stats_str, trend_icon)
 
         console.print(metrics_table)
 
@@ -2815,12 +2822,7 @@ class CLI:
 
         # Alerts by level
         console.print("\n[cyan]Alerts by Level:[/cyan]")
-        level_colors = {
-            "emergency": "red",
-            "critical": "red",
-            "warning": "yellow",
-            "info": "blue"
-        }
+        level_colors = {"emergency": "red", "critical": "red", "warning": "yellow", "info": "blue"}
 
         for level, count in alert_summary["by_level"].items():
             color = level_colors.get(level, "white")
@@ -2844,13 +2846,7 @@ class CLI:
                 level_str = f"[{level_color}]{alert['level'].upper()}[/{level_color}]"
                 status = "✅ Resolved" if alert["resolved"] else "🔄 Active"
 
-                alerts_table.add_row(
-                    time_str,
-                    level_str,
-                    alert["title"],
-                    status,
-                    alert["source"]
-                )
+                alerts_table.add_row(time_str, level_str, alert["title"], status, alert["source"])
 
             console.print(alerts_table)
         else:
@@ -2890,11 +2886,9 @@ class CLI:
             previous_val = trend_data["previous_value"]
 
             # Trend icon and color
-            trend_display = {
-                "increasing": "📈 Increasing",
-                "decreasing": "📉 Decreasing",
-                "stable": "➡️ Stable"
-            }.get(trend, "❔ Unknown")
+            trend_display = {"increasing": "📈 Increasing", "decreasing": "📉 Decreasing", "stable": "➡️ Stable"}.get(
+                trend, "❔ Unknown"
+            )
 
             # Change display
             change_str = f"{change_pct:+.1f}%" if change_pct != 0 else "0%"
@@ -2915,7 +2909,7 @@ class CLI:
                 change_str,
                 f"{current_val:.3f}",
                 f"{previous_val:.3f}",
-                impact
+                impact,
             )
 
         console.print(trends_table)
@@ -2923,8 +2917,11 @@ class CLI:
         # Trend insights
         console.print("\n[bold cyan]Trend Insights:[/bold cyan]")
 
-        concerning_trends = [name for name, data in trends.items()
-                           if abs(data["change_percent"]) > ALERT_THRESHOLD_PERFORMANCE_CHANGE and data["trend"] != "stable"]
+        concerning_trends = [
+            name
+            for name, data in trends.items()
+            if abs(data["change_percent"]) > ALERT_THRESHOLD_PERFORMANCE_CHANGE and data["trend"] != "stable"
+        ]
 
         if concerning_trends:
             console.print("[yellow]⚠️ Metrics with significant changes:[/yellow]")
@@ -2964,8 +2961,7 @@ class CLI:
         monitoring_system = get_monitoring_system(self.storage.root)
 
         # System status
-        is_running = (monitoring_system._monitoring_thread and
-                     monitoring_system._monitoring_thread.is_alive())
+        is_running = monitoring_system._monitoring_thread and monitoring_system._monitoring_thread.is_alive()
 
         status_table = Table(title="Monitoring System Configuration")
         status_table.add_column("Component", style="cyan")
@@ -2975,36 +2971,32 @@ class CLI:
         status_table.add_row(
             "Background Monitoring",
             "✅ Running" if is_running else "⏸️ Stopped",
-            "Collects system metrics every 30s" if is_running else "Use 'vexy monitor --start' to begin"
+            "Collects system metrics every 30s" if is_running else "Use 'vexy monitor --start' to begin",
         )
 
         metric_count = len(monitoring_system.metric_collector.get_metric_names())
         status_table.add_row(
             "Metric Collection",
             "✅ Active" if metric_count > 0 else "🟡 No Data",
-            f"{metric_count} metric types being tracked"
+            f"{metric_count} metric types being tracked",
         )
 
         alert_count = len(monitoring_system.alert_manager.get_active_alerts())
         status_table.add_row(
             "Alert System",
             "✅ Operational",
-            f"{alert_count} active alerts, {len(monitoring_system.alert_manager.alert_rules)} rules configured"
+            f"{alert_count} active alerts, {len(monitoring_system.alert_manager.alert_rules)} rules configured",
         )
 
         dashboard_available = True  # Dashboard is always available
         status_table.add_row(
             "Dashboard",
             "✅ Available" if dashboard_available else "❌ Unavailable",
-            "Real-time system monitoring dashboard"
+            "Real-time system monitoring dashboard",
         )
 
         storage_path = monitoring_system.storage_dir
-        status_table.add_row(
-            "Data Storage",
-            "✅ Ready",
-            f"Storing data in: {storage_path}"
-        )
+        status_table.add_row("Data Storage", "✅ Ready", f"Storing data in: {storage_path}")
 
         console.print(status_table)
 

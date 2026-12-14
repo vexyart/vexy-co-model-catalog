@@ -57,6 +57,7 @@ class TestCacheEntry(unittest.TestCase):
     def test_cache_entry_creation(self):
         """Test creating a cache entry."""
         import time
+
         current_time = time.time()
         entry = CacheEntry(
             key="test_key",
@@ -64,7 +65,7 @@ class TestCacheEntry(unittest.TestCase):
             created_at=current_time,
             accessed_at=current_time,
             ttl_seconds=300,
-            tags=["tag1", "tag2"]
+            tags=["tag1", "tag2"],
         )
         assert entry.key == "test_key"
         assert entry.value == "test_value"
@@ -76,13 +77,10 @@ class TestCacheEntry(unittest.TestCase):
     def test_cache_entry_defaults(self):
         """Test cache entry with default values."""
         import time
+
         current_time = time.time()
         entry = CacheEntry(
-            key="test_key",
-            value="test",
-            created_at=current_time,
-            accessed_at=current_time,
-            ttl_seconds=300
+            key="test_key", value="test", created_at=current_time, accessed_at=current_time, ttl_seconds=300
         )
         assert entry.value == "test"
         assert entry.ttl_seconds == 300
@@ -92,24 +90,20 @@ class TestCacheEntry(unittest.TestCase):
     def test_cache_entry_is_expired(self):
         """Test cache entry expiration logic."""
         current_time = time.time()
-        
+
         # Entry with long TTL should not be expired
         entry_future = CacheEntry(
-            key="test_key",
-            value="test",
-            created_at=current_time,
-            accessed_at=current_time,
-            ttl_seconds=3600
+            key="test_key", value="test", created_at=current_time, accessed_at=current_time, ttl_seconds=3600
         )
         assert not entry_future.is_expired()
 
         # Entry with past expiration should be expired
         entry_past = CacheEntry(
             key="test_key",
-            value="test", 
+            value="test",
             created_at=current_time - 10,  # Created 10 seconds ago
             accessed_at=current_time,
-            ttl_seconds=1  # TTL of 1 second
+            ttl_seconds=1,  # TTL of 1 second
         )
         assert entry_past.is_expired()
 
@@ -117,11 +111,7 @@ class TestCacheEntry(unittest.TestCase):
         """Test that cache entry tracks access properly."""
         current_time = time.time()
         entry = CacheEntry(
-            key="test_key",
-            value="test",
-            created_at=current_time,
-            accessed_at=current_time,
-            ttl_seconds=300
+            key="test_key", value="test", created_at=current_time, accessed_at=current_time, ttl_seconds=300
         )
         original_access_time = entry.accessed_at
         original_count = entry.access_count

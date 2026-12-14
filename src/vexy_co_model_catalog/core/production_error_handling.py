@@ -17,11 +17,12 @@ from typing import Any, TypeVar
 
 from loguru import logger
 
-F = TypeVar('F', bound=Callable[..., Any])
+F = TypeVar("F", bound=Callable[..., Any])
 
 
 class ErrorSeverity(Enum):
     """Error severity levels for categorization and handling."""
+
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
@@ -30,6 +31,7 @@ class ErrorSeverity(Enum):
 
 class ErrorCategory(Enum):
     """Error categories for better organization and handling strategies."""
+
     NETWORK = "network"
     FILESYSTEM = "filesystem"
     CONFIGURATION = "configuration"
@@ -43,6 +45,7 @@ class ErrorCategory(Enum):
 @dataclass
 class ErrorContext:
     """Comprehensive error context information for production debugging."""
+
     error_type: str
     error_message: str
     category: ErrorCategory
@@ -73,7 +76,7 @@ class ProductionErrorHandler:
                 level="ERROR",
                 format="{time:YYYY-MM-DD HH:mm:ss} | {level} | {name}:{function}:{line} | {message}",
                 backtrace=True,
-                diagnose=True
+                diagnose=True,
             )
 
     def categorize_error(self, error: Exception) -> ErrorCategory:
@@ -82,39 +85,42 @@ class ProductionErrorHandler:
         error_message = str(error).lower()
 
         # Network-related errors
-        if any(keyword in error_message for keyword in [
-            "connection", "timeout", "network", "dns", "http", "ssl", "certificate"
-        ]) or error_type in ["ConnectionError", "TimeoutError", "HTTPError"]:
+        if any(
+            keyword in error_message
+            for keyword in ["connection", "timeout", "network", "dns", "http", "ssl", "certificate"]
+        ) or error_type in ["ConnectionError", "TimeoutError", "HTTPError"]:
             return ErrorCategory.NETWORK
 
         # Filesystem errors
-        if any(keyword in error_message for keyword in [
-            "file not found", "permission denied", "disk", "directory", "path"
-        ]) or error_type in ["FileNotFoundError", "PermissionError", "OSError"]:
+        if any(
+            keyword in error_message for keyword in ["file not found", "permission denied", "disk", "directory", "path"]
+        ) or error_type in ["FileNotFoundError", "PermissionError", "OSError"]:
             return ErrorCategory.FILESYSTEM
 
         # Configuration errors
-        if any(keyword in error_message for keyword in [
-            "config", "setting", "missing", "invalid", "malformed"
-        ]) or error_type in ["KeyError", "AttributeError"]:
+        if any(
+            keyword in error_message for keyword in ["config", "setting", "missing", "invalid", "malformed"]
+        ) or error_type in ["KeyError", "AttributeError"]:
             return ErrorCategory.CONFIGURATION
 
         # Validation errors
-        if any(keyword in error_message for keyword in [
-            "validation", "invalid", "format", "schema", "type"
-        ]) or error_type in ["ValueError", "TypeError"]:
+        if any(
+            keyword in error_message for keyword in ["validation", "invalid", "format", "schema", "type"]
+        ) or error_type in ["ValueError", "TypeError"]:
             return ErrorCategory.VALIDATION
 
         # Dependency errors
-        if any(keyword in error_message for keyword in [
-            "import", "module", "package", "dependency"
-        ]) or error_type in ["ImportError", "ModuleNotFoundError"]:
+        if any(keyword in error_message for keyword in ["import", "module", "package", "dependency"]) or error_type in [
+            "ImportError",
+            "ModuleNotFoundError",
+        ]:
             return ErrorCategory.DEPENDENCY
 
         # System errors
-        if any(keyword in error_message for keyword in [
-            "memory", "system", "resource", "limit"
-        ]) or error_type in ["MemoryError", "SystemError"]:
+        if any(keyword in error_message for keyword in ["memory", "system", "resource", "limit"]) or error_type in [
+            "MemoryError",
+            "SystemError",
+        ]:
             return ErrorCategory.SYSTEM
 
         return ErrorCategory.UNKNOWN
@@ -128,9 +134,7 @@ class ProductionErrorHandler:
             return ErrorSeverity.CRITICAL
 
         # High severity errors that significantly impact functionality
-        if category == ErrorCategory.DEPENDENCY or error_type in [
-            "ImportError", "ModuleNotFoundError"
-        ]:
+        if category == ErrorCategory.DEPENDENCY or error_type in ["ImportError", "ModuleNotFoundError"]:
             return ErrorSeverity.HIGH
 
         # Medium severity errors that impact specific operations
@@ -174,10 +178,7 @@ class ProductionErrorHandler:
                 return "Review the error details and try the operation again. Contact support if the issue persists."
 
     def create_error_context(
-        self,
-        error: Exception,
-        user_action: str | None = None,
-        additional_context: dict[str, Any] | None = None
+        self, error: Exception, user_action: str | None = None, additional_context: dict[str, Any] | None = None
     ) -> ErrorContext:
         """Create comprehensive error context."""
         # Get traceback information
@@ -207,7 +208,7 @@ class ProductionErrorHandler:
             user_action=user_action,
             recovery_suggestion=self.generate_recovery_suggestion(error, category),
             error_id=str(uuid.uuid4())[:8],
-            additional_context=additional_context or {}
+            additional_context=additional_context or {},
         )
 
     def log_error(self, error_context: ErrorContext, _include_traceback: bool = True) -> None:
@@ -232,7 +233,7 @@ class ProductionErrorHandler:
             "user_action": error_context.user_action,
             "recovery": error_context.recovery_suggestion,
             "count": self.error_counts[error_key],
-            **error_context.additional_context
+            **error_context.additional_context,
         }
 
         # Log with appropriate level based on severity
@@ -253,7 +254,7 @@ class ProductionErrorHandler:
         error: Exception,
         user_action: str | None = None,
         additional_context: dict[str, Any] | None = None,
-        reraise: bool = False
+        reraise: bool = False,
     ) -> ErrorContext | None:
         """Handle error with logging and context creation."""
         error_context = self.create_error_context(error, user_action, additional_context)
@@ -278,11 +279,10 @@ def get_error_handler() -> ProductionErrorHandler:
 
 
 def production_error_handler(
-    user_action: str | None = None,
-    reraise: bool = False,
-    additional_context: dict[str, Any] | None = None
+    user_action: str | None = None, reraise: bool = False, additional_context: dict[str, Any] | None = None
 ):
     """Decorator for production error handling."""
+
     def decorator(func: F) -> F:
         @functools.wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
@@ -291,31 +291,27 @@ def production_error_handler(
             except Exception as e:
                 handler = get_error_handler()
                 context = additional_context or {}
-                context.update({
-                    "function_args": str(args)[:200] if args else None,
-                    "function_kwargs": str(kwargs)[:200] if kwargs else None,
-                })
-
-                handler.handle_error(
-                    e,
-                    user_action or f"calling {func.__name__}",
-                    context,
-                    reraise=reraise
+                context.update(
+                    {
+                        "function_args": str(args)[:200] if args else None,
+                        "function_kwargs": str(kwargs)[:200] if kwargs else None,
+                    }
                 )
+
+                handler.handle_error(e, user_action or f"calling {func.__name__}", context, reraise=reraise)
 
                 if not reraise:
                     # Return None or appropriate default for graceful degradation
                     return None
 
         return wrapper
+
     return decorator
 
 
 @contextmanager
 def error_context(
-    operation: str,
-    reraise: bool = False,
-    additional_context: dict[str, Any] | None = None
+    operation: str, reraise: bool = False, additional_context: dict[str, Any] | None = None
 ) -> Iterator[None]:
     """Context manager for error handling."""
     try:
@@ -328,11 +324,7 @@ def error_context(
 def handle_critical_error(error: Exception, context: str = "unknown operation") -> None:
     """Handle critical errors that require immediate attention."""
     handler = get_error_handler()
-    handler.handle_error(
-        error,
-        user_action=context,
-        additional_context={"critical": True}
-    )
+    handler.handle_error(error, user_action=context, additional_context={"critical": True})
 
     # Print user-friendly error message
 

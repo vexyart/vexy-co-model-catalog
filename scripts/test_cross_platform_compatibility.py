@@ -22,11 +22,7 @@ from typing import Any
 
 def run_command(cmd: list[str]) -> tuple[int, str, str]:
     """Run command and return exit code, stdout, stderr."""
-    result = subprocess.run(
-        cmd,
-        check=False, capture_output=True,
-        text=True
-    )
+    result = subprocess.run(cmd, check=False, capture_output=True, text=True)
     return result.returncode, result.stdout, result.stderr
 
 
@@ -55,7 +51,7 @@ def check_syntax_compatibility():
 
     for file_path in src_files:
         try:
-            with open(file_path, encoding='utf-8') as f:
+            with open(file_path, encoding="utf-8") as f:
                 content = f.read()
 
             # Try to parse the AST
@@ -64,9 +60,11 @@ def check_syntax_compatibility():
             # Check for problematic patterns
             if "match " in content and "case " in content:
                 # Basic check for match/case (Python 3.10+)
-                lines = content.split('\n')
+                lines = content.split("\n")
                 for i, line in enumerate(lines, 1):
-                    if line.strip().startswith('match ') and any('case ' in next_line for next_line in lines[i:i+10]):
+                    if line.strip().startswith("match ") and any(
+                        "case " in next_line for next_line in lines[i : i + 10]
+                    ):
                         pass
 
         except SyntaxError as e:
@@ -89,14 +87,13 @@ def test_platform_detection():
         "simple_file.txt",
         "dir/subdir/file.txt",
         "file with spaces.txt",
-        "very/deep/nested/path/structure/file.txt"
+        "very/deep/nested/path/structure/file.txt",
     ]
 
     for test_path_str in test_paths:
         try:
             # Test pathlib Path creation and manipulation
             Path(test_path_str)
-
 
         except Exception:
             return False
@@ -166,12 +163,12 @@ def check_platform_specific_code():
 
     for file_path in src_files:
         try:
-            with open(file_path, encoding='utf-8') as f:
+            with open(file_path, encoding="utf-8") as f:
                 content = f.read()
 
             for pattern, description in problematic_patterns:
                 if pattern in content:
-                    lines = content.split('\n')
+                    lines = content.split("\n")
                     for i, line in enumerate(lines, 1):
                         if pattern in line:
                             relative_path = file_path.relative_to(project_root)
@@ -260,7 +257,6 @@ def main():
     for test_name, result in results:
         if result:
             passed += 1
-
 
     return passed == total
 

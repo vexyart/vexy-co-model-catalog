@@ -130,7 +130,7 @@ class ConfigValidator:
                 ],
             )
         except OSError as e:
-            error_code = getattr(e, 'errno', 'unknown')
+            error_code = getattr(e, "errno", "unknown")
             if error_code == errno.EACCES:
                 msg = (
                     f"Failed to read configuration file {file_path}: Permission denied. "
@@ -457,7 +457,7 @@ class ConfigValidator:
         line_col_info = ""
 
         # Extract line/column information if available (for JSONDecodeError)
-        if hasattr(error, 'lineno') and hasattr(error, 'colno'):
+        if hasattr(error, "lineno") and hasattr(error, "colno"):
             line_col_info = f" at line {error.lineno}, column {error.colno}"
 
         # Provide specific suggestions based on error type
@@ -488,7 +488,7 @@ class ConfigValidator:
         elif "invalid \\escape" in error_str:
             suggestion = (
                 "JSON invalid escape sequence. "
-                "Try: 1) Use valid escapes: \\n, \\t, \\r, \\\\, \\\", "
+                'Try: 1) Use valid escapes: \\n, \\t, \\r, \\\\, \\", '
                 "2) Escape literal backslashes as \\\\, 3) Use Unicode escapes \\uXXXX for special characters."
             )
         else:
@@ -501,8 +501,8 @@ class ConfigValidator:
         return ValidationIssue(
             severity=ValidationSeverity.ERROR,
             message=f"JSON syntax error{line_col_info}: {error}",
-            line_number=getattr(error, 'lineno', None),
-            column_number=getattr(error, 'colno', None),
+            line_number=getattr(error, "lineno", None),
+            column_number=getattr(error, "colno", None),
             suggestion=suggestion,
         )
 

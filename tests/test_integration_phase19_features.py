@@ -83,7 +83,7 @@ class TestShellCompletionIntegration:
         assert "-a 'fetch'" in completion_script
         assert "-a 'health'" in completion_script
 
-    @patch('subprocess.run')
+    @patch("subprocess.run")
     def test_completion_installation_bash(self, mock_run):
         """Test Bash completion installation process."""
         mock_run.return_value = MagicMock(returncode=0)
@@ -107,10 +107,7 @@ class TestShellCompletionIntegration:
         bash_script = self.completion_generator.generate_bash_completion()
 
         # Critical providers should be included
-        essential_providers = [
-            "openai", "anthropic", "groq", "cerebras",
-            "deepinfra", "fireworks", "togetherai"
-        ]
+        essential_providers = ["openai", "anthropic", "groq", "cerebras", "deepinfra", "fireworks", "togetherai"]
 
         for provider in essential_providers:
             assert provider in bash_script
@@ -128,9 +125,7 @@ class TestProductionDiagnosticsIntegration:
     async def test_basic_diagnostics_complete_workflow(self):
         """Test complete basic diagnostics workflow."""
         # Run basic level diagnostics
-        result = await self.reliability_hardening.run_comprehensive_diagnostics(
-            ReliabilityLevel.BASIC
-        )
+        result = await self.reliability_hardening.run_comprehensive_diagnostics(ReliabilityLevel.BASIC)
 
         # Verify result structure
         assert isinstance(result, dict)
@@ -148,14 +143,16 @@ class TestProductionDiagnosticsIntegration:
     @pytest.mark.asyncio
     async def test_standard_diagnostics_comprehensive_checks(self):
         """Test standard diagnostics with comprehensive system validation."""
-        result = await self.reliability_hardening.run_comprehensive_diagnostics(
-            ReliabilityLevel.STANDARD
-        )
+        result = await self.reliability_hardening.run_comprehensive_diagnostics(ReliabilityLevel.STANDARD)
 
         # Verify comprehensive check coverage
         expected_categories = [
-            "python_environment", "storage_health", "network_connectivity",
-            "provider_resilience", "configuration_integrity", "performance_baseline"
+            "python_environment",
+            "storage_health",
+            "network_connectivity",
+            "provider_resilience",
+            "configuration_integrity",
+            "performance_baseline",
         ]
 
         result_categories = [diag["category"] for diag in result["diagnostics"]]
@@ -165,9 +162,7 @@ class TestProductionDiagnosticsIntegration:
     @pytest.mark.asyncio
     async def test_enterprise_diagnostics_advanced_validation(self):
         """Test enterprise-level diagnostics with advanced validation."""
-        result = await self.reliability_hardening.run_comprehensive_diagnostics(
-            ReliabilityLevel.ENTERPRISE
-        )
+        result = await self.reliability_hardening.run_comprehensive_diagnostics(ReliabilityLevel.ENTERPRISE)
 
         # Verify enterprise-level features
         assert result["level"] == "enterprise"
@@ -179,17 +174,14 @@ class TestProductionDiagnosticsIntegration:
 
         # At least some advanced categories should be present
         advanced_present = any(
-            any(adv_cat in result_cat for result_cat in result_categories)
-            for adv_cat in advanced_categories
+            any(adv_cat in result_cat for result_cat in result_categories) for adv_cat in advanced_categories
         )
         assert advanced_present
 
     @pytest.mark.asyncio
     async def test_critical_diagnostics_exhaustive_validation(self):
         """Test critical-level diagnostics with exhaustive system validation."""
-        result = await self.reliability_hardening.run_comprehensive_diagnostics(
-            ReliabilityLevel.CRITICAL
-        )
+        result = await self.reliability_hardening.run_comprehensive_diagnostics(ReliabilityLevel.CRITICAL)
 
         # Verify critical-level thoroughness
         assert result["level"] == "critical"
@@ -218,9 +210,7 @@ class TestProductionDiagnosticsIntegration:
     async def test_diagnostic_auto_fix_functionality(self):
         """Test diagnostic system's auto-fix capabilities."""
         # Create a diagnostic result with fixable issues
-        result = await self.reliability_hardening.run_comprehensive_diagnostics(
-            ReliabilityLevel.STANDARD
-        )
+        result = await self.reliability_hardening.run_comprehensive_diagnostics(ReliabilityLevel.STANDARD)
 
         # Check if auto-fix suggestions are provided
         failed_diagnostics = [d for d in result["diagnostics"] if d["status"] == "failed"]
@@ -244,8 +234,8 @@ class TestContinuousMonitoringIntegration:
         # Verify components are initialized
         assert self.monitoring_system.metric_collector is not None
         assert self.monitoring_system.alert_manager is not None
-        assert hasattr(self.monitoring_system, 'start_monitoring')
-        assert hasattr(self.monitoring_system, 'stop_monitoring')
+        assert hasattr(self.monitoring_system, "start_monitoring")
+        assert hasattr(self.monitoring_system, "stop_monitoring")
 
     def test_metric_collection_end_to_end(self):
         """Test complete metric collection workflow."""
@@ -261,15 +251,9 @@ class TestContinuousMonitoringIntegration:
         )
 
         # Verify metrics are recorded
-        counter_metrics = self.monitoring_system.metric_collector.get_metrics(
-            "test_counter", MetricType.COUNTER
-        )
-        gauge_metrics = self.monitoring_system.metric_collector.get_metrics(
-            "test_gauge", MetricType.GAUGE
-        )
-        timer_metrics = self.monitoring_system.metric_collector.get_metrics(
-            "test_timer", MetricType.TIMER
-        )
+        counter_metrics = self.monitoring_system.metric_collector.get_metrics("test_counter", MetricType.COUNTER)
+        gauge_metrics = self.monitoring_system.metric_collector.get_metrics("test_gauge", MetricType.GAUGE)
+        timer_metrics = self.monitoring_system.metric_collector.get_metrics("test_timer", MetricType.TIMER)
 
         assert len(counter_metrics) == 1
         assert len(gauge_metrics) == 1
@@ -280,6 +264,7 @@ class TestContinuousMonitoringIntegration:
 
     def test_alert_management_workflow(self):
         """Test complete alert management workflow."""
+
         # Add alert rule
         def test_condition(collector):
             return True  # Always trigger for testing
@@ -290,13 +275,11 @@ class TestContinuousMonitoringIntegration:
             AlertLevel.WARNING,
             "Test Alert",
             "This is a test alert: {error}",
-            cooldown_minutes=1
+            cooldown_minutes=1,
         )
 
         # Evaluate alerts
-        alerts = self.monitoring_system.alert_manager.evaluate_alerts(
-            self.monitoring_system.metric_collector
-        )
+        alerts = self.monitoring_system.alert_manager.evaluate_alerts(self.monitoring_system.metric_collector)
 
         # Verify alert was triggered
         assert len(alerts) >= 0  # May be 0 due to cooldown or other conditions
@@ -385,9 +368,7 @@ class TestQualityGatesAndBenchmarks:
         reliability_hardening = ProductionReliabilityHardening()
 
         # Run diagnostics
-        result = await reliability_hardening.run_comprehensive_diagnostics(
-            ReliabilityLevel.STANDARD
-        )
+        result = await reliability_hardening.run_comprehensive_diagnostics(ReliabilityLevel.STANDARD)
 
         # Quality gate: majority of checks should pass
         pass_rate = result["passed_checks"] / result["total_checks"] * 100
@@ -480,9 +461,7 @@ class TestPhase19FeatureIntegration:
         assert len(bash_completion) > 1000  # Should be substantial
 
         # 2. Test production diagnostics
-        diagnostic_result = await self.reliability_hardening.run_comprehensive_diagnostics(
-            ReliabilityLevel.STANDARD
-        )
+        diagnostic_result = await self.reliability_hardening.run_comprehensive_diagnostics(ReliabilityLevel.STANDARD)
         assert diagnostic_result["total_checks"] > 5
 
         # 3. Test monitoring system

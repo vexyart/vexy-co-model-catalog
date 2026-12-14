@@ -22,11 +22,11 @@ from vexy_co_model_catalog.core.provider import get_all_providers
 F = TypeVar("F", bound=Callable[..., Any])
 
 # CLI optimization performance thresholds and limits
-MAX_COMMAND_EXECUTION_HISTORY = 100     # Maximum command execution history to keep
-MAX_CACHE_KEYS_PER_COMMAND = 50         # Maximum cache keys per command to keep  
-CACHE_HIT_RATE_THRESHOLD = 50           # Cache hit rate threshold percentage
-SLOW_COMMAND_THRESHOLD_SECONDS = 2.0    # Slow command threshold in seconds
-EXPIRED_CACHE_ENTRIES_THRESHOLD = 20    # Expired entries threshold for recommendations
+MAX_COMMAND_EXECUTION_HISTORY = 100  # Maximum command execution history to keep
+MAX_CACHE_KEYS_PER_COMMAND = 50  # Maximum cache keys per command to keep
+CACHE_HIT_RATE_THRESHOLD = 50  # Cache hit rate threshold percentage
+SLOW_COMMAND_THRESHOLD_SECONDS = 2.0  # Slow command threshold in seconds
+EXPIRED_CACHE_ENTRIES_THRESHOLD = 20  # Expired entries threshold for recommendations
 
 
 @dataclass

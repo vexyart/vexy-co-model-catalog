@@ -176,7 +176,7 @@ class SensitiveDataProtector:
         """Sanitize HTTP headers by masking sensitive values."""
         if headers is None:
             return {}
-            
+
         sanitized = {}
 
         for key, value in headers.items():
@@ -189,7 +189,9 @@ class SensitiveDataProtector:
                 elif sensitivity == SensitivityLevel.CONFIDENTIAL:
                     sanitized[key] = self.mask_api_key(str(value)) if value else "[REDACTED]"
                 else:
-                    sanitized[key] = f"***{str(value)[-LONG_TOKEN_DISPLAY_CHARS:] if value and len(str(value)) > MIN_SENSITIVE_FIELD_LENGTH_FOR_PARTIAL_DISPLAY else '[REDACTED]'}"
+                    sanitized[key] = (
+                        f"***{str(value)[-LONG_TOKEN_DISPLAY_CHARS:] if value and len(str(value)) > MIN_SENSITIVE_FIELD_LENGTH_FOR_PARTIAL_DISPLAY else '[REDACTED]'}"
+                    )
             else:
                 # Non-sensitive header, include as-is
                 sanitized[key] = value

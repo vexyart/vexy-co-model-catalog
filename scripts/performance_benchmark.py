@@ -35,22 +35,23 @@ from vexy_co_model_catalog.core.caching import (
 from rich.table import Table
 
 # Performance thresholds - these are our quality gates
-CACHE_ACCESS_MAX_MS = 100           # Sub-100ms cache access requirement
-CACHE_WRITE_MAX_MS = 50            # Cache write operations should be fast
-PROVIDER_FETCH_MAX_S = 5.0         # Provider fetching should complete reasonably
-CLI_STARTUP_MAX_MS = 2000          # CLI startup should be responsive
-MEMORY_GROWTH_MAX_MB = 50          # Memory growth during operations
-MIN_CACHE_HIT_RATE = 75            # Minimum acceptable cache hit rate %
+CACHE_ACCESS_MAX_MS = 100  # Sub-100ms cache access requirement
+CACHE_WRITE_MAX_MS = 50  # Cache write operations should be fast
+PROVIDER_FETCH_MAX_S = 5.0  # Provider fetching should complete reasonably
+CLI_STARTUP_MAX_MS = 2000  # CLI startup should be responsive
+MEMORY_GROWTH_MAX_MB = 50  # Memory growth during operations
+MIN_CACHE_HIT_RATE = 75  # Minimum acceptable cache hit rate %
 
 # Test iteration counts for reliable measurements
-CACHE_OPERATIONS_COUNT = 1000      # Number of cache operations to test
-PROVIDER_TEST_COUNT = 5            # Number of provider tests
-MEMORY_SAMPLE_COUNT = 100          # Memory sampling frequency
+CACHE_OPERATIONS_COUNT = 1000  # Number of cache operations to test
+PROVIDER_TEST_COUNT = 5  # Number of provider tests
+MEMORY_SAMPLE_COUNT = 100  # Memory sampling frequency
 
 
 @dataclass
 class BenchmarkResult:
     """Individual benchmark test result."""
+
     name: str
     duration_ms: float
     memory_mb: float
@@ -61,6 +62,7 @@ class BenchmarkResult:
 @dataclass
 class PerformanceReport:
     """Complete performance benchmark report."""
+
     cache_performance: list[BenchmarkResult] = field(default_factory=list)
     cli_performance: list[BenchmarkResult] = field(default_factory=list)
     memory_performance: list[BenchmarkResult] = field(default_factory=list)
@@ -88,13 +90,11 @@ class PerformanceBenchmark:
             # Test cache access performance
             pass
         except ImportError as e:
-            results.append(BenchmarkResult(
-                name="cache_import",
-                duration_ms=0,
-                memory_mb=0,
-                success=False,
-                details={"error": str(e)}
-            ))
+            results.append(
+                BenchmarkResult(
+                    name="cache_import", duration_ms=0, memory_mb=0, success=False, details={"error": str(e)}
+                )
+            )
             return results
 
         # Test cache creation performance
@@ -104,13 +104,15 @@ class PerformanceBenchmark:
         get_api_response_cache()
         creation_time = (time.perf_counter() - start_time) * 1000
 
-        results.append(BenchmarkResult(
-            name="cache_creation",
-            duration_ms=creation_time,
-            memory_mb=self._get_current_memory(),
-            success=creation_time < CACHE_ACCESS_MAX_MS,
-            details={"caches_created": 3}
-        ))
+        results.append(
+            BenchmarkResult(
+                name="cache_creation",
+                duration_ms=creation_time,
+                memory_mb=self._get_current_memory(),
+                success=creation_time < CACHE_ACCESS_MAX_MS,
+                details={"caches_created": 3},
+            )
+        )
 
         # Test cache write performance
         test_data = {"provider": "test", "models": ["model1", "model2"] * 50}  # Realistic payload size
@@ -125,17 +127,19 @@ class PerformanceBenchmark:
         avg_write_time = statistics.mean(write_times)
         max_write_time = max(write_times)
 
-        results.append(BenchmarkResult(
-            name="cache_write_performance",
-            duration_ms=avg_write_time,
-            memory_mb=self._get_current_memory(),
-            success=avg_write_time < CACHE_WRITE_MAX_MS and max_write_time < CACHE_ACCESS_MAX_MS,
-            details={
-                "avg_write_ms": avg_write_time,
-                "max_write_ms": max_write_time,
-                "operations": len(write_times)
-            }
-        ))
+        results.append(
+            BenchmarkResult(
+                name="cache_write_performance",
+                duration_ms=avg_write_time,
+                memory_mb=self._get_current_memory(),
+                success=avg_write_time < CACHE_WRITE_MAX_MS and max_write_time < CACHE_ACCESS_MAX_MS,
+                details={
+                    "avg_write_ms": avg_write_time,
+                    "max_write_ms": max_write_time,
+                    "operations": len(write_times),
+                },
+            )
+        )
 
         # Test cache read performance with hit rate tracking
         read_times = []
@@ -153,18 +157,20 @@ class PerformanceBenchmark:
         max_read_time = max(read_times)
         hit_rate = (hits / len(read_times)) * 100
 
-        results.append(BenchmarkResult(
-            name="cache_read_performance",
-            duration_ms=avg_read_time,
-            memory_mb=self._get_current_memory(),
-            success=avg_read_time < CACHE_ACCESS_MAX_MS and hit_rate >= MIN_CACHE_HIT_RATE,
-            details={
-                "avg_read_ms": avg_read_time,
-                "max_read_ms": max_read_time,
-                "hit_rate_percent": hit_rate,
-                "operations": len(read_times)
-            }
-        ))
+        results.append(
+            BenchmarkResult(
+                name="cache_read_performance",
+                duration_ms=avg_read_time,
+                memory_mb=self._get_current_memory(),
+                success=avg_read_time < CACHE_ACCESS_MAX_MS and hit_rate >= MIN_CACHE_HIT_RATE,
+                details={
+                    "avg_read_ms": avg_read_time,
+                    "max_read_ms": max_read_time,
+                    "hit_rate_percent": hit_rate,
+                    "operations": len(read_times),
+                },
+            )
+        )
 
         return results
 
@@ -177,37 +183,40 @@ class PerformanceBenchmark:
         start_time = time.perf_counter()
         try:
             from vexy_co_model_catalog.cli import CLI
+
             import_time = (time.perf_counter() - start_time) * 1000
 
-            results.append(BenchmarkResult(
-                name="cli_import_time",
-                duration_ms=import_time,
-                memory_mb=self._get_current_memory(),
-                success=import_time < CLI_STARTUP_MAX_MS,
-                details={"import_modules": "CLI and dependencies"}
-            ))
+            results.append(
+                BenchmarkResult(
+                    name="cli_import_time",
+                    duration_ms=import_time,
+                    memory_mb=self._get_current_memory(),
+                    success=import_time < CLI_STARTUP_MAX_MS,
+                    details={"import_modules": "CLI and dependencies"},
+                )
+            )
 
             # Test CLI instantiation performance
             start_time = time.perf_counter()
             CLI()
             instantiation_time = (time.perf_counter() - start_time) * 1000
 
-            results.append(BenchmarkResult(
-                name="cli_instantiation",
-                duration_ms=instantiation_time,
-                memory_mb=self._get_current_memory(),
-                success=instantiation_time < CLI_STARTUP_MAX_MS // 4,  # Should be very fast
-                details={"cli_ready": True}
-            ))
+            results.append(
+                BenchmarkResult(
+                    name="cli_instantiation",
+                    duration_ms=instantiation_time,
+                    memory_mb=self._get_current_memory(),
+                    success=instantiation_time < CLI_STARTUP_MAX_MS // 4,  # Should be very fast
+                    details={"cli_ready": True},
+                )
+            )
 
         except ImportError as e:
-            results.append(BenchmarkResult(
-                name="cli_import_failure",
-                duration_ms=0,
-                memory_mb=0,
-                success=False,
-                details={"error": str(e)}
-            ))
+            results.append(
+                BenchmarkResult(
+                    name="cli_import_failure", duration_ms=0, memory_mb=0, success=False, details={"error": str(e)}
+                )
+            )
 
         return results
 
@@ -232,27 +241,27 @@ class PerformanceBenchmark:
             final_memory = self._get_current_memory()
             memory_growth = final_memory - initial_memory
 
-            results.append(BenchmarkResult(
-                name="memory_growth_test",
-                duration_ms=0,  # Not time-based
-                memory_mb=memory_growth,
-                success=memory_growth < MEMORY_GROWTH_MAX_MB,
-                details={
-                    "initial_memory_mb": initial_memory,
-                    "final_memory_mb": final_memory,
-                    "growth_mb": memory_growth,
-                    "operations": MEMORY_SAMPLE_COUNT
-                }
-            ))
+            results.append(
+                BenchmarkResult(
+                    name="memory_growth_test",
+                    duration_ms=0,  # Not time-based
+                    memory_mb=memory_growth,
+                    success=memory_growth < MEMORY_GROWTH_MAX_MB,
+                    details={
+                        "initial_memory_mb": initial_memory,
+                        "final_memory_mb": final_memory,
+                        "growth_mb": memory_growth,
+                        "operations": MEMORY_SAMPLE_COUNT,
+                    },
+                )
+            )
 
         except Exception as e:
-            results.append(BenchmarkResult(
-                name="memory_test_failure",
-                duration_ms=0,
-                memory_mb=0,
-                success=False,
-                details={"error": str(e)}
-            ))
+            results.append(
+                BenchmarkResult(
+                    name="memory_test_failure", duration_ms=0, memory_mb=0, success=False, details={"error": str(e)}
+                )
+            )
 
         return results
 
@@ -283,15 +292,12 @@ class PerformanceBenchmark:
     def display_results(self, report: PerformanceReport) -> None:
         """Display formatted benchmark results."""
         # Summary status
-        status_colors = {
-            "EXCELLENT": "green",
-            "GOOD": "cyan",
-            "WARNING": "yellow",
-            "CRITICAL": "red"
-        }
+        status_colors = {"EXCELLENT": "green", "GOOD": "cyan", "WARNING": "yellow", "CRITICAL": "red"}
         status_color = status_colors.get(report.overall_status, "white")
 
-        self.console.print(f"\n[bold {status_color}]🎯 Performance Status: {report.overall_status}[/bold {status_color}]")
+        self.console.print(
+            f"\n[bold {status_color}]🎯 Performance Status: {report.overall_status}[/bold {status_color}]"
+        )
         self.console.print(f"[green]✅ Quality Gates Passed: {report.quality_gates_passed}[/green]")
         if report.quality_gates_failed > 0:
             self.console.print(f"[red]❌ Quality Gates Failed: {report.quality_gates_failed}[/red]")
@@ -308,7 +314,7 @@ class PerformanceBenchmark:
         categories = [
             ("Cache Performance", report.cache_performance),
             ("CLI Performance", report.cli_performance),
-            ("Memory Performance", report.memory_performance)
+            ("Memory Performance", report.memory_performance),
         ]
 
         for category_name, results in categories:
@@ -324,7 +330,7 @@ class PerformanceBenchmark:
                     duration_str,
                     memory_str,
                     status_icon,
-                    details_str[:60] + "..." if len(details_str) > 60 else details_str
+                    details_str[:60] + "..." if len(details_str) > 60 else details_str,
                 )
 
         self.console.print(table)

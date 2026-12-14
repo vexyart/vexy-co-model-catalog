@@ -209,7 +209,9 @@ class TestConfigValidator:
             # Missing required 'model' field
         }
 
-        result = validator.validate_content(toml_write.dumps(config_missing_model), ConfigFormat.TOML, tool_name="codex")
+        result = validator.validate_content(
+            toml_write.dumps(config_missing_model), ConfigFormat.TOML, tool_name="codex"
+        )
 
         # Should have required field error
         assert any("required field" in issue.message.lower() for issue in result.issues)

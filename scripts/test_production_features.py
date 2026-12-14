@@ -116,11 +116,7 @@ def test_graceful_degradation():
     manager.is_service_degraded(service_name)
 
     # Test fallback decorator
-    config = FallbackConfig(
-        strategy=FallbackStrategy.DEFAULT_VALUE,
-        default_value="fallback_result",
-        max_retries=2
-    )
+    config = FallbackConfig(strategy=FallbackStrategy.DEFAULT_VALUE, default_value="fallback_result", max_retries=2)
 
     @with_graceful_degradation("test_decorator", config)
     def unreliable_function():
@@ -259,7 +255,6 @@ def main():
     for test_name, success in results:
         if success:
             passed += 1
-
 
     return passed == total
 

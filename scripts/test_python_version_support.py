@@ -47,6 +47,7 @@ def test_version_specific_imports():
     # Test TOML writing
     try:
         import tomli_w as toml_write
+
         test_data = {"test": "value"}
         result = toml_write.dumps(test_data)
         if 'test = "value"' in result:
@@ -81,6 +82,7 @@ def test_type_hints_compatibility():
 
     # Test generic types
     try:
+
         def test_generics(items: list[str]) -> dict[str, Any]:
             return {item: len(item) for item in items}
 
@@ -95,6 +97,7 @@ def test_type_hints_compatibility():
 
     # Test Optional and Union from typing module (backward compatibility)
     try:
+
         def test_typing_union(value: str | int | None) -> str:
             return str(value) if value is not None else "None"
 
@@ -119,7 +122,6 @@ def test_pathlib_compatibility():
 
         # Test path properties
 
-
         # Test path resolution
         test_path.resolve()
 
@@ -133,6 +135,7 @@ def test_async_compatibility():
     """Test async/await compatibility if used in the codebase."""
 
     try:
+
         async def test_async_function():
             await asyncio.sleep(0.001)  # Very short sleep
             return "async_result"
@@ -154,6 +157,7 @@ def test_dataclass_compatibility():
     """Test dataclass compatibility across Python versions."""
 
     try:
+
         @dataclass
         class TestConfig:
             name: str
@@ -164,8 +168,7 @@ def test_dataclass_compatibility():
         config1 = TestConfig("test")
         config2 = TestConfig("test2", 42, {"key": "value"})
 
-        if (config1.name == "test" and config1.value == 0 and
-            config2.name == "test2" and config2.value == 42):
+        if config1.name == "test" and config1.value == 0 and config2.name == "test2" and config2.value == 42:
             pass
         else:
             return False
@@ -186,7 +189,7 @@ def test_json_compatibility():
             "boolean": True,
             "null": None,
             "array": [1, 2, 3],
-            "object": {"nested": "value"}
+            "object": {"nested": "value"},
         }
 
         # Test serialization
@@ -267,7 +270,6 @@ def main():
     for test_name, result in results:
         if result:
             passed += 1
-
 
     return passed == total
 

@@ -17,19 +17,58 @@ class CompletionGenerator:
     def __init__(self) -> None:
         """Initialize completion generator."""
         self.main_commands = [
-            "fetch", "providers", "validate", "health", "validate_config",
-            "validate_models", "stats", "clean", "cache", "performance",
-            "production_status", "production_init", "production_readiness",
-            "production_errors", "monitor", "monitoring_status", "setup_wizard",
-            "version", "help", "aliases"
+            "fetch",
+            "providers",
+            "validate",
+            "health",
+            "validate_config",
+            "validate_models",
+            "stats",
+            "clean",
+            "cache",
+            "performance",
+            "production_status",
+            "production_init",
+            "production_readiness",
+            "production_errors",
+            "monitor",
+            "monitoring_status",
+            "setup_wizard",
+            "version",
+            "help",
+            "aliases",
         ]
 
         self.aliases = [
-            "ls", "list", "get", "dl", "download", "sync", "st", "status",
-            "check", "test", "verify", "rm", "clear", "remove", "diag",
-            "diagnostics", "healthcheck", "analytics", "metrics", "limits",
-            "throttle", "health-check", "files", "backup", "restore",
-            "setup", "wizard", "configure", "init"
+            "ls",
+            "list",
+            "get",
+            "dl",
+            "download",
+            "sync",
+            "st",
+            "status",
+            "check",
+            "test",
+            "verify",
+            "rm",
+            "clear",
+            "remove",
+            "diag",
+            "diagnostics",
+            "healthcheck",
+            "analytics",
+            "metrics",
+            "limits",
+            "throttle",
+            "health-check",
+            "files",
+            "backup",
+            "restore",
+            "setup",
+            "wizard",
+            "configure",
+            "init",
         ]
 
         self.provider_actions = ["list", "show", "add", "remove"]
@@ -46,8 +85,16 @@ class CompletionGenerator:
         except Exception:
             # Fallback to common provider names if registry fails
             return [
-                "openai", "anthropic", "groq", "together", "perplexity",
-                "huggingface", "cohere", "replicate", "anyscale", "fireworks"
+                "openai",
+                "anthropic",
+                "groq",
+                "together",
+                "perplexity",
+                "huggingface",
+                "cohere",
+                "replicate",
+                "anyscale",
+                "fireworks",
             ]
 
     def generate_bash_completion(self) -> str:
@@ -65,8 +112,8 @@ _vexy_completion() {{
     prev="${{COMP_WORDS[COMP_CWORD-1]}}"
 
     # Main commands and aliases
-    local main_commands="{' '.join(self.main_commands)}"
-    local aliases="{' '.join(self.aliases)}"
+    local main_commands="{" ".join(self.main_commands)}"
+    local aliases="{" ".join(self.aliases)}"
     local all_commands="$main_commands $aliases"
 
     # Provider names
@@ -78,7 +125,7 @@ _vexy_completion() {{
             return 0
             ;;
         providers)
-            COMPREPLY=( $(compgen -W "{' '.join(self.provider_actions)}" -- "$cur") )
+            COMPREPLY=( $(compgen -W "{" ".join(self.provider_actions)}" -- "$cur") )
             return 0
             ;;
         --name)
@@ -86,7 +133,7 @@ _vexy_completion() {{
             return 0
             ;;
         --kind)
-            COMPREPLY=( $(compgen -W "{' '.join(self.provider_kinds)}" -- "$cur") )
+            COMPREPLY=( $(compgen -W "{" ".join(self.provider_kinds)}" -- "$cur") )
             return 0
             ;;
         --provider)
@@ -94,15 +141,15 @@ _vexy_completion() {{
             return 0
             ;;
         cache)
-            COMPREPLY=( $(compgen -W "{' '.join(self.cache_actions)}" -- "$cur") )
+            COMPREPLY=( $(compgen -W "{" ".join(self.cache_actions)}" -- "$cur") )
             return 0
             ;;
         performance)
-            COMPREPLY=( $(compgen -W "{' '.join(self.performance_actions)}" -- "$cur") )
+            COMPREPLY=( $(compgen -W "{" ".join(self.performance_actions)}" -- "$cur") )
             return 0
             ;;
         monitor)
-            COMPREPLY=( $(compgen -W "{' '.join(self.monitor_actions)}" -- "$cur") )
+            COMPREPLY=( $(compgen -W "{" ".join(self.monitor_actions)}" -- "$cur") )
             return 0
             ;;
         --config-path|--file-path)
@@ -122,7 +169,7 @@ _vexy_completion() {{
             ;;
         --kind=*)
             local value=${{cur#*=}}
-            COMPREPLY=( $(compgen -W "{' '.join(self.provider_kinds)}" -- "$value") )
+            COMPREPLY=( $(compgen -W "{" ".join(self.provider_kinds)}" -- "$value") )
             COMPREPLY=( "${{COMPREPLY[@]/#/--kind=}}" )
             return 0
             ;;
@@ -173,8 +220,8 @@ _vexy() {{
     case $state in
         commands)
             local commands=(
-                {' '.join([f'"{cmd}:Main command"' for cmd in self.main_commands])}
-                {' '.join([f'"{alias}:Alias command"' for alias in self.aliases])}
+                {" ".join([f'"{cmd}:Main command"' for cmd in self.main_commands])}
+                {" ".join([f'"{alias}:Alias command"' for alias in self.aliases])}
             )
 
             _describe 'commands' commands
@@ -202,8 +249,7 @@ _vexy "$@"
         # Provider actions
         for action in self.provider_actions:
             completions.append(
-                f"complete -c vexy -f -n '__fish_seen_subcommand_from providers' "
-                f"-a '{action}' -d 'Provider action'"
+                f"complete -c vexy -f -n '__fish_seen_subcommand_from providers' -a '{action}' -d 'Provider action'"
             )
 
         # Provider names for --name and --provider options
@@ -218,8 +264,7 @@ _vexy "$@"
         # Cache actions
         for action in self.cache_actions:
             completions.append(
-                f"complete -c vexy -f -n '__fish_seen_subcommand_from cache' "
-                f"-a '{action}' -d 'Cache action'"
+                f"complete -c vexy -f -n '__fish_seen_subcommand_from cache' -a '{action}' -d 'Cache action'"
             )
 
         # Performance actions
@@ -232,23 +277,24 @@ _vexy "$@"
         # Monitor actions
         for action in self.monitor_actions:
             completions.append(
-                f"complete -c vexy -f -n '__fish_seen_subcommand_from monitor' "
-                f"-a '{action}' -d 'Monitor action'"
+                f"complete -c vexy -f -n '__fish_seen_subcommand_from monitor' -a '{action}' -d 'Monitor action'"
             )
 
         # Common options
-        completions.extend([
-            "complete -c vexy -f -l help -d 'Show help message'",
-            "complete -c vexy -f -l verbose -d 'Enable verbose output'",
-            "complete -c vexy -f -l timeout -d 'Request timeout'",
-            "complete -c vexy -f -l detailed -d 'Show detailed information'",
-            "complete -c vexy -f -l fix -d 'Attempt automatic fixes'",
-            "complete -c vexy -f -l save -d 'Save results'",
-            "complete -c vexy -f -l clear -d 'Clear data'",
-            "complete -c vexy -f -l export -d 'Export data'",
-            "complete -c vexy -f -l start -d 'Start service'",
-            "complete -c vexy -f -l stop -d 'Stop service'",
-        ])
+        completions.extend(
+            [
+                "complete -c vexy -f -l help -d 'Show help message'",
+                "complete -c vexy -f -l verbose -d 'Enable verbose output'",
+                "complete -c vexy -f -l timeout -d 'Request timeout'",
+                "complete -c vexy -f -l detailed -d 'Show detailed information'",
+                "complete -c vexy -f -l fix -d 'Attempt automatic fixes'",
+                "complete -c vexy -f -l save -d 'Save results'",
+                "complete -c vexy -f -l clear -d 'Clear data'",
+                "complete -c vexy -f -l export -d 'Export data'",
+                "complete -c vexy -f -l start -d 'Start service'",
+                "complete -c vexy -f -l stop -d 'Stop service'",
+            ]
+        )
 
         return "\\n".join(completions)
 

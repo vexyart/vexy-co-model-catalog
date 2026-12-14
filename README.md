@@ -13,7 +13,7 @@ The vexy-co-model-catalog project unifies AI model catalog management across the
 ## Features
 
 - **Multi-Provider Support**: Fetch models from 45+ AI providers (OpenAI, Anthropic, Groq, etc.)
-- **Unified Format**: Normalize diverse provider APIs into consistent data structures  
+- **Unified Format**: Normalize diverse provider APIs into consistent data structures
 - **Tool Integration**: Generate configuration files for aichat, codex, mods, and other CLI tools
 - **Multiple Output Formats**: JSON, TXT, and TOML generation per provider
 - **Import-Safe Architecture**: Lightweight package imports with lazy loading
@@ -78,6 +78,7 @@ vexy-co-model-catalog generate-configs --tool aichat --provider openai
 ```
 
 Example integration in `~/.config/aichat/config.yaml`:
+
 ```yaml
 model: gpt-4
 temperature: 0.7
@@ -91,7 +92,7 @@ clients:
       - gpt-4-turbo
 ```
 
-### codex Configuration  
+### codex Configuration
 
 Integrate with codex tool configurations:
 
@@ -169,11 +170,11 @@ vexy-co-model-catalog fetch --all --legacy-output
 ### 5. Migration Steps
 
 1. **Install the new tool**: `pip install vexy-co-model-catalog`
-2. **Test compatibility**: `vexy-co-model-catalog providers list`
-3. **Fetch models**: `vexy-co-model-catalog fetch --all`
-4. **Compare outputs**: Verify JSON/TXT files match dump_models.py format
-5. **Update integrations**: Point tools to new config/ directory structure
-6. **Remove old script**: Archive dump_models.py once migration is verified
+1. **Test compatibility**: `vexy-co-model-catalog providers list`
+1. **Fetch models**: `vexy-co-model-catalog fetch --all`
+1. **Compare outputs**: Verify JSON/TXT files match dump_models.py format
+1. **Update integrations**: Point tools to new config/ directory structure
+1. **Remove old script**: Archive dump_models.py once migration is verified
 
 ### 6. Enhanced Features
 
@@ -218,4 +219,4 @@ Run `./build.sh` and the relevant tests before pushing release changes to the de
 
 ## License
 
-MIT License 
+MIT License

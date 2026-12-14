@@ -21,11 +21,12 @@ from vexy_co_model_catalog.core.production_error_handling import (
     get_error_handler,
 )
 
-F = TypeVar('F', bound=Callable[..., Any])
+F = TypeVar("F", bound=Callable[..., Any])
 
 
 class FallbackStrategy(Enum):
     """Strategies for handling failures gracefully."""
+
     RETRY = "retry"
     CACHE = "cache"
     DEFAULT_VALUE = "default_value"
@@ -37,6 +38,7 @@ class FallbackStrategy(Enum):
 @dataclass
 class FallbackConfig:
     """Configuration for fallback behavior."""
+
     strategy: FallbackStrategy
     max_retries: int = 3
     retry_delay: float = 1.0
@@ -137,7 +139,9 @@ class GracefulDegradationManager:
         self.circuit_breakers[service_name]["failures"] += 1
         self.circuit_breakers[service_name]["last_failure"] = current_time
 
-        logger.warning(f"Service failure recorded: {service_name} ({self.circuit_breakers[service_name]['failures']} failures)")
+        logger.warning(
+            f"Service failure recorded: {service_name} ({self.circuit_breakers[service_name]['failures']} failures)"
+        )
 
     def record_success(self, service_name: str) -> None:
         """Record a success to reset circuit breaker."""
@@ -162,10 +166,7 @@ class GracefulDegradationManager:
 
     def cache_result(self, cache_key: str, result: Any) -> None:
         """Cache a result for fallback use."""
-        self.cached_results[cache_key] = {
-            "result": result,
-            "timestamp": time.time()
-        }
+        self.cached_results[cache_key] = {"result": result, "timestamp": time.time()}
         logger.debug(f"Cached result for: {cache_key}")
 
     def enable_degraded_mode(self, service_name: str, reason: str) -> None:
@@ -197,9 +198,7 @@ def get_degradation_manager() -> GracefulDegradationManager:
 
 
 def with_graceful_degradation(
-    service_name: str,
-    fallback_config: FallbackConfig | None = None,
-    cache_key: str | None = None
+    service_name: str, fallback_config: FallbackConfig | None = None, cache_key: str | None = None
 ) -> Callable[[F], F]:
     """
     Decorator that adds graceful degradation capabilities to functions.
@@ -256,11 +255,10 @@ def with_graceful_degradation(
                 return cached_result
 
             # Step 3: Execute with retry logic
-            return _execute_with_retries(
-                func, args, kwargs, manager, service_name, config, cache_key
-            )
+            return _execute_with_retries(func, args, kwargs, manager, service_name, config, cache_key)
 
         return wrapper
+
     return decorator
 
 
@@ -282,9 +280,7 @@ def _is_circuit_breaker_open(manager: GracefulDegradationManager, service_name: 
 
 
 def _try_cached_result(
-    manager: GracefulDegradationManager,
-    config: FallbackConfig,
-    cache_key: str | None
+    manager: GracefulDegradationManager, config: FallbackConfig, cache_key: str | None
 ) -> Any | None:
     """
     Attempt to retrieve cached result if cache strategy is enabled.
@@ -312,7 +308,7 @@ def _execute_with_retries(
     manager: GracefulDegradationManager,
     service_name: str,
     config: FallbackConfig,
-    cache_key: str | None
+    cache_key: str | None,
 ) -> Any:
     """
     Execute function with retry logic and failure handling.
@@ -357,14 +353,12 @@ def _execute_with_retries(
             if attempt < config.max_retries:
                 delay = _calculate_retry_delay(config, attempt)
                 logger.warning(
-                    f"Attempt {attempt + 1} failed for {service_name} ({type(e).__name__}), "
-                    f"retrying in {delay:.1f}s"
+                    f"Attempt {attempt + 1} failed for {service_name} ({type(e).__name__}), retrying in {delay:.1f}s"
                 )
                 time.sleep(delay)
             else:
                 logger.error(
-                    f"All {config.max_retries + 1} attempts failed for {service_name}: "
-                    f"{type(e).__name__}: {e}"
+                    f"All {config.max_retries + 1} attempts failed for {service_name}: {type(e).__name__}: {e}"
                 )
 
     # All retries failed, attempt fallback handling
@@ -382,7 +376,7 @@ def _calculate_retry_delay(config: FallbackConfig, attempt: int) -> float:
     Returns:
         Delay in seconds before next retry
     """
-    return config.retry_delay * (config.backoff_multiplier ** attempt)
+    return config.retry_delay * (config.backoff_multiplier**attempt)
 
 
 def handle_fallback(
@@ -390,7 +384,7 @@ def handle_fallback(
     config: FallbackConfig,
     cache_key: str | None,
     function_name: str,
-    _last_exception: Exception | None = None
+    _last_exception: Exception | None = None,
 ) -> Any:
     """Handle fallback strategies when operation fails."""
     manager = get_degradation_manager()
@@ -437,6 +431,7 @@ def handle_fallback(
 
 def with_timeout(timeout_seconds: float) -> Callable[[F], F]:
     """Decorator to add timeout to operations."""
+
     def decorator(func: F) -> F:
         @functools.wraps(func)
         def wrapper(*args: Any, **kwargs: Any) -> Any:
@@ -457,14 +452,12 @@ def with_timeout(timeout_seconds: float) -> Callable[[F], F]:
                 signal.signal(signal.SIGALRM, old_handler)  # Restore old handler
 
         return wrapper
+
     return decorator
 
 
 def safe_file_operation(
-    operation: str,
-    file_path: Path,
-    fallback_result: Any = None,
-    create_parents: bool = True
+    operation: str, file_path: Path, fallback_result: Any = None, create_parents: bool = True
 ) -> Any:
     """Safely perform file operations with fallback."""
     try:
@@ -488,19 +481,9 @@ def safe_file_operation(
         return fallback_result
 
 
-def safe_network_operation(
-    operation_name: str,
-    url: str,
-    timeout: float = 30.0,
-    max_retries: int = 3
-) -> Any:
+def safe_network_operation(operation_name: str, url: str, timeout: float = 30.0, max_retries: int = 3) -> Any:
     """Safely perform network operations with fallback."""
-    config = FallbackConfig(
-        strategy=FallbackStrategy.RETRY,
-        max_retries=max_retries,
-        retry_delay=1.0,
-        timeout=timeout
-    )
+    config = FallbackConfig(strategy=FallbackStrategy.RETRY, max_retries=max_retries, retry_delay=1.0, timeout=timeout)
 
     @with_graceful_degradation(f"network_{operation_name}", config)
     def perform_request() -> Any:
@@ -521,5 +504,5 @@ def get_system_status() -> dict[str, Any]:
         "degraded_services": list(manager.degraded_services),
         "cached_results": len(manager.cached_results),
         "failure_counts": dict(manager.failure_counts),
-        "system_healthy": len(manager.degraded_services) == 0
+        "system_healthy": len(manager.degraded_services) == 0,
     }

@@ -289,7 +289,9 @@ class ConfigManager:
             logger.debug(f"No config to backup for {tool}")
             return None
 
-        timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_%f")[:17]  # Include microseconds, truncate to milliseconds
+        timestamp = datetime.now(timezone.utc).strftime("%Y%m%d_%H%M%S_%f")[
+            :17
+        ]  # Include microseconds, truncate to milliseconds
         backup_dir = self.config_root / "backups"
         backup_dir.mkdir(exist_ok=True)
 

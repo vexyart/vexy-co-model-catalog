@@ -315,9 +315,7 @@ class TestErrorHandling:
             if call_count < 3:  # Fail first 2 attempts
                 mock_resp = MagicMock()
                 mock_resp.status_code = 500
-                raise httpx.HTTPStatusError(
-                    "Server Error", request=MagicMock(), response=mock_resp
-                )
+                raise httpx.HTTPStatusError("Server Error", request=MagicMock(), response=mock_resp)
             else:  # Succeed on 3rd attempt
                 mock_resp = MagicMock()
                 mock_resp.status_code = 200

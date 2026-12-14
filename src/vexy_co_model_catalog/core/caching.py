@@ -67,7 +67,7 @@ class CacheEntry:
         """Fast memory size estimation optimized for performance."""
         try:
             if isinstance(self.value, str):
-                return len(self.value.encode('utf-8'))
+                return len(self.value.encode("utf-8"))
             if isinstance(self.value, bytes):
                 return len(self.value)
             if isinstance(self.value, dict):
@@ -88,7 +88,7 @@ class CacheEntry:
         for k, v in d.items():
             size += len(str(k)) * 4  # Key estimate
             if isinstance(v, str):
-                size += len(v.encode('utf-8'))
+                size += len(v.encode("utf-8"))
             elif isinstance(v, dict | list):
                 size += 100  # Nested structure estimate
             else:
@@ -104,7 +104,7 @@ class CacheEntry:
         size = 64 + len(lst) * 8  # Base list + pointer overhead
         for item in lst[:10]:  # Sample first 10 items
             if isinstance(item, str):
-                size += len(item.encode('utf-8'))
+                size += len(item.encode("utf-8"))
             else:
                 size += 50  # Estimate for other types
         return size * (len(lst) // max(len(lst[:10]), 1))  # Extrapolate
@@ -750,8 +750,6 @@ def invalidate_provider_cache(provider_name: str) -> None:
     get_validation_cache().invalidate_by_tags([provider_name])
     get_provider_validation_cache().invalidate(f"validation:{provider_name}")
     get_api_response_cache().invalidate_by_tags([provider_name])
-
-
 
 
 def shutdown_all_caches() -> None:

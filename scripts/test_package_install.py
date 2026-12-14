@@ -21,12 +21,7 @@ from pathlib import Path
 
 def run_command(cmd: list[str], cwd: Path | None = None) -> tuple[int, str, str]:
     """Run command and return exit code, stdout, stderr."""
-    result = subprocess.run(
-        cmd,
-        check=False, cwd=cwd,
-        capture_output=True,
-        text=True
-    )
+    result = subprocess.run(cmd, check=False, cwd=cwd, capture_output=True, text=True)
     return result.returncode, result.stdout, result.stderr
 
 
@@ -60,20 +55,15 @@ def test_package_installation():
             pip_exe = venv_path / "bin" / "pip"
 
         # Install the wheel
-        exit_code, stdout, stderr = run_command([
-            str(pip_exe), "install", str(wheel_file)
-        ])
+        exit_code, stdout, stderr = run_command([str(pip_exe), "install", str(wheel_file)])
 
         if exit_code != 0:
             return False
 
-
         # Test CLI entry points
 
         # Test main entry point
-        exit_code, stdout, stderr = run_command([
-            str(python_exe), "-m", "vexy_co_model_catalog", "version"
-        ])
+        exit_code, stdout, stderr = run_command([str(python_exe), "-m", "vexy_co_model_catalog", "version"])
 
         if exit_code == 0:
             pass
@@ -117,9 +107,7 @@ def test_package_installation():
         ]
 
         for test in import_tests:
-            exit_code, stdout, stderr = run_command([
-                str(python_exe), "-c", test
-            ])
+            exit_code, stdout, stderr = run_command([str(python_exe), "-c", test])
 
             if exit_code == 0:
                 pass
@@ -146,9 +134,7 @@ with tempfile.TemporaryDirectory() as temp_dir:
         sys.exit(1)
 """
 
-        exit_code, stdout, stderr = run_command([
-            str(python_exe), "-c", functionality_test
-        ])
+        exit_code, stdout, stderr = run_command([str(python_exe), "-c", functionality_test])
 
         if exit_code == 0:
             pass

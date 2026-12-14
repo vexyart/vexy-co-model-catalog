@@ -26,16 +26,16 @@ After `vmc fetch openai` and `vmc fetch groq` in an empty directory, the tree lo
 
 Directories are created the first time something is written to them.
 
-| Path | Written by | Content |
-| --- | --- | --- |
-| `config/json/models_<provider>.json` | `fetch` | The provider's response, sorted |
-| `config/txt/models_<provider>.txt` | `fetch` | One model ID per line |
-| `config/aichat/models_<provider>.yaml` | `fetch --output_config` | aichat client entry |
-| `config/codex/models_<provider>.toml` | `fetch --output_config` | codex profiles |
-| `config/mods/models_<provider>.yml` | `fetch --output_config` | mods API entry |
-| `models/json/models_<provider>.json` | `fetch --legacy_output` | Same as `config/json/…` |
-| `models/text/models_<provider>.txt` | `fetch --legacy_output` | Same as `config/txt/…` |
-| `models/extra/failed_providers.json` | every fetch | Failure tracker |
+| Path                                   | Written by              | Content                         |
+| -------------------------------------- | ----------------------- | ------------------------------- |
+| `config/json/models_<provider>.json`   | `fetch`                 | The provider's response, sorted |
+| `config/txt/models_<provider>.txt`     | `fetch`                 | One model ID per line           |
+| `config/aichat/models_<provider>.yaml` | `fetch --output_config` | aichat client entry             |
+| `config/codex/models_<provider>.toml`  | `fetch --output_config` | codex profiles                  |
+| `config/mods/models_<provider>.yml`    | `fetch --output_config` | mods API entry                  |
+| `models/json/models_<provider>.json`   | `fetch --legacy_output` | Same as `config/json/…`         |
+| `models/text/models_<provider>.txt`    | `fetch --legacy_output` | Same as `config/txt/…`          |
+| `models/extra/failed_providers.json`   | every fetch             | Failure tracker                 |
 
 ## JSON files
 
@@ -67,7 +67,7 @@ For `litellm` the file starts like this:
 Every file is written atomically:
 
 1. The content goes to a temporary file in the target directory, named `.<filename>.<random>.tmp`.
-2. The temporary file is renamed over the target.
+1. The temporary file is renamed over the target.
 
 A reader therefore sees either the old file or the new one, never half a file. If the process is killed between the two steps, the temporary file stays behind; `vmc clean --temp` removes such files.
 
@@ -102,50 +102,56 @@ With `--output_config`, `fetch` also tries to write per-provider configuration s
 
 === "aichat (YAML)"
 
-    ```yaml
-    groq:
-      type: openai
-      api_base: ...
-      api_key: ${GROQ_API_KEY}
-      models:
-      - name: <model-id>
-        max_input_tokens: 8192
-        max_output_tokens: 4096
-    ```
+````
+```yaml
+groq:
+  type: openai
+  api_base: ...
+  api_key: ${GROQ_API_KEY}
+  models:
+  - name: <model-id>
+    max_input_tokens: 8192
+    max_output_tokens: 4096
+```
 
-    The `type` is `claude` for Anthropic providers and `openai` for all others.
+The `type` is `claude` for Anthropic providers and `openai` for all others.
+````
 
 === "codex (TOML)"
 
-    ```toml
-    [profiles.groq-<model-id>]
-    name = "groq-<model-id>"
-    base_url = "..."
-    api_key_env = "GROQ_API_KEY"
-    model = "<model-id>"
-    max_tokens = 4096
-    context_window = 8192
-    ```
+````
+```toml
+[profiles.groq-<model-id>]
+name = "groq-<model-id>"
+base_url = "..."
+api_key_env = "GROQ_API_KEY"
+model = "<model-id>"
+max_tokens = 4096
+context_window = 8192
+```
 
-    The profile name is `<provider>-<model ID>` with `/` and `:` replaced by `-`.
+The profile name is `<provider>-<model ID>` with `/` and `:` replaced by `-`.
+````
 
 === "mods (YAML)"
 
-    ```yaml
-    apis:
-      groq:
-        base_url: ...
-        api_key: ${GROQ_API_KEY}
-        models:
-        - name: <model-id>
-          provider: groq
-          max_tokens: 4096
-    ```
+````
+```yaml
+apis:
+  groq:
+    base_url: ...
+    api_key: ${GROQ_API_KEY}
+    models:
+    - name: <model-id>
+      provider: groq
+      max_tokens: 4096
+```
+````
 
 Each snippet is validated before it is written. A snippet with validation errors is not written; the run logs a warning such as `Generated aichat config for groq has 1 errors - skipping write`.
 
 !!! warning "Config generation is unreliable in 1.0.x"
-    The generators take the base URL from the provider's fixed `base_url` field, which the built-in providers leave empty (they use a base-URL variable instead). In a test run with `vmc fetch litellm --force --output_config`, no snippet was written: the mods generator failed with an internal error and the others did not produce a file. Treat `--output_config` as experimental. The JSON and TXT files are not affected.
+The generators take the base URL from the provider's fixed `base_url` field, which the built-in providers leave empty (they use a base-URL variable instead). In a test run with `vmc fetch litellm --force --output_config`, no snippet was written: the mods generator failed with an internal error and the others did not produce a file. Treat `--output_config` as experimental. The JSON and TXT files are not affected.
 
 The snippets are not merged into your real tool configuration. Earlier documentation described `update-configs` and `generate-configs` commands; they do not exist in this version.
 

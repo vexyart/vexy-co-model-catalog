@@ -323,10 +323,7 @@ class PerformanceMonitor:
 
         # Calculate garbage collection activity
         gc_stats_end = self._get_garbage_collection_stats()
-        gc_collections = {
-            gen: gc_stats_end[gen] - self._gc_stats_start.get(gen, 0)
-            for gen in gc_stats_end
-        }
+        gc_collections = {gen: gc_stats_end[gen] - self._gc_stats_start.get(gen, 0) for gen in gc_stats_end}
 
         # Detect memory leaks
         memory_leaks = self._detect_memory_leaks()
@@ -379,7 +376,9 @@ class PerformanceMonitor:
         """Log detailed performance metrics for analysis."""
         logger.info(f"Performance Profile - {metric.command}:")
         logger.info(f"  Duration: {metric.duration_seconds:.3f}s")
-        logger.info(f"  Memory: {metric.memory_mb_start:.1f} → {metric.memory_mb_end:.1f} MB (peak: {metric.memory_peak_mb:.1f} MB)")
+        logger.info(
+            f"  Memory: {metric.memory_mb_start:.1f} → {metric.memory_mb_end:.1f} MB (peak: {metric.memory_peak_mb:.1f} MB)"
+        )
         logger.info(f"  Memory Growth Rate: {metric.memory_growth_rate_mb_per_sec:.2f} MB/s")
         logger.info(f"  CPU: {metric.cpu_percent_start:.1f}% → {metric.cpu_percent_end:.1f}%")
         logger.info(f"  Disk I/O: Read {metric.disk_io_read_mb:.2f} MB, Write {metric.disk_io_write_mb:.2f} MB")
@@ -480,8 +479,7 @@ class PerformanceMonitor:
         network_sent = [m.network_bytes_sent for m in self.metrics if m.network_bytes_sent is not None]
         network_recv = [m.network_bytes_recv for m in self.metrics if m.network_bytes_recv is not None]
         growth_rates = [
-            m.memory_growth_rate_mb_per_sec for m in self.metrics 
-            if m.memory_growth_rate_mb_per_sec is not None
+            m.memory_growth_rate_mb_per_sec for m in self.metrics if m.memory_growth_rate_mb_per_sec is not None
         ]
 
         # Count memory leaks
@@ -556,7 +554,7 @@ class PerformanceMonitor:
 
         try:
             snapshot = tracemalloc.take_snapshot()
-            top_stats = snapshot.statistics('lineno')
+            top_stats = snapshot.statistics("lineno")
 
             profile_data = {
                 "current_memory_mb": self._get_current_memory_mb(),
@@ -566,12 +564,14 @@ class PerformanceMonitor:
             }
 
             for index, stat in enumerate(top_stats[:top_n]):
-                profile_data["top_allocations"].append({
-                    "rank": index + 1,
-                    "size_mb": stat.size / 1024 / 1024,
-                    "count": stat.count,
-                    "filename": stat.traceback.format()[-1] if stat.traceback else "unknown",
-                })
+                profile_data["top_allocations"].append(
+                    {
+                        "rank": index + 1,
+                        "size_mb": stat.size / 1024 / 1024,
+                        "count": stat.count,
+                        "filename": stat.traceback.format()[-1] if stat.traceback else "unknown",
+                    }
+                )
 
             return profile_data
 
@@ -593,42 +593,56 @@ class PerformanceMonitor:
             "total_commands_analyzed": len(self.metrics),
             "slow_commands": {
                 "count": len(slow_commands),
-                "examples": [{
-                    "command": cmd.command,
-                    "duration_seconds": cmd.duration_seconds,
-                    "memory_change_mb": cmd.memory_usage_change,
-                    "timestamp": cmd.start_time.isoformat(),
-                } for cmd in sorted(slow_commands, key=lambda x: x.duration_seconds, reverse=True)[:5]]
+                "examples": [
+                    {
+                        "command": cmd.command,
+                        "duration_seconds": cmd.duration_seconds,
+                        "memory_change_mb": cmd.memory_usage_change,
+                        "timestamp": cmd.start_time.isoformat(),
+                    }
+                    for cmd in sorted(slow_commands, key=lambda x: x.duration_seconds, reverse=True)[:5]
+                ],
             },
             "high_memory_usage": {
                 "count": len(high_memory_commands),
-                "examples": [{
-                    "command": cmd.command,
-                    "memory_change_mb": cmd.memory_usage_change,
-                    "peak_memory_mb": cmd.memory_peak_mb,
-                    "timestamp": cmd.start_time.isoformat(),
-                } for cmd in sorted(high_memory_commands, key=lambda x: x.memory_usage_change, reverse=True)[:5]]
+                "examples": [
+                    {
+                        "command": cmd.command,
+                        "memory_change_mb": cmd.memory_usage_change,
+                        "peak_memory_mb": cmd.memory_peak_mb,
+                        "timestamp": cmd.start_time.isoformat(),
+                    }
+                    for cmd in sorted(high_memory_commands, key=lambda x: x.memory_usage_change, reverse=True)[:5]
+                ],
             },
             "high_cpu_usage": {
                 "count": len(high_cpu_commands),
-                "examples": [{
-                    "command": cmd.command,
-                    "cpu_change_percent": cmd.cpu_usage_change,
-                    "duration_seconds": cmd.duration_seconds,
-                    "timestamp": cmd.start_time.isoformat(),
-                } for cmd in sorted(high_cpu_commands, key=lambda x: abs(x.cpu_usage_change), reverse=True)[:5]]
+                "examples": [
+                    {
+                        "command": cmd.command,
+                        "cpu_change_percent": cmd.cpu_usage_change,
+                        "duration_seconds": cmd.duration_seconds,
+                        "timestamp": cmd.start_time.isoformat(),
+                    }
+                    for cmd in sorted(high_cpu_commands, key=lambda x: abs(x.cpu_usage_change), reverse=True)[:5]
+                ],
             },
             "high_io_usage": {
                 "count": len(high_io_commands),
-                "examples": [{
-                    "command": cmd.command,
-                    "total_io_mb": cmd.disk_io_total_mb,
-                    "read_mb": cmd.disk_io_read_mb,
-                    "write_mb": cmd.disk_io_write_mb,
-                    "timestamp": cmd.start_time.isoformat(),
-                } for cmd in sorted(high_io_commands, key=lambda x: x.disk_io_total_mb, reverse=True)[:5]]
+                "examples": [
+                    {
+                        "command": cmd.command,
+                        "total_io_mb": cmd.disk_io_total_mb,
+                        "read_mb": cmd.disk_io_read_mb,
+                        "write_mb": cmd.disk_io_write_mb,
+                        "timestamp": cmd.start_time.isoformat(),
+                    }
+                    for cmd in sorted(high_io_commands, key=lambda x: x.disk_io_total_mb, reverse=True)[:5]
+                ],
             },
-            "recommendations": self._get_optimization_recommendations(slow_commands, high_memory_commands, high_cpu_commands, high_io_commands)
+            "recommendations": self._get_optimization_recommendations(
+                slow_commands, high_memory_commands, high_cpu_commands, high_io_commands
+            ),
         }
 
     def _get_optimization_recommendations(self, slow_cmds, memory_cmds, cpu_cmds, io_cmds) -> list[str]:
@@ -636,21 +650,31 @@ class PerformanceMonitor:
         recommendations = []
 
         if slow_cmds:
-            recommendations.append(f"{len(slow_cmds)} commands are running slowly. Consider optimizing algorithms or adding caching.")
+            recommendations.append(
+                f"{len(slow_cmds)} commands are running slowly. Consider optimizing algorithms or adding caching."
+            )
 
         if memory_cmds:
-            recommendations.append(f"{len(memory_cmds)} commands use excessive memory. Review data structures and consider streaming.")
+            recommendations.append(
+                f"{len(memory_cmds)} commands use excessive memory. Review data structures and consider streaming."
+            )
 
         if cpu_cmds:
-            recommendations.append(f"{len(cpu_cmds)} commands show high CPU usage. Consider async processing or optimization.")
+            recommendations.append(
+                f"{len(cpu_cmds)} commands show high CPU usage. Consider async processing or optimization."
+            )
 
         if io_cmds:
-            recommendations.append(f"{len(io_cmds)} commands perform heavy I/O. Consider batching or caching strategies.")
+            recommendations.append(
+                f"{len(io_cmds)} commands perform heavy I/O. Consider batching or caching strategies."
+            )
 
         # Check for memory leaks
         leak_count = sum(1 for m in self.metrics if m.memory_leaks_detected)
         if leak_count > 0:
-            recommendations.append(f"{leak_count} commands show potential memory leaks. Review object lifecycle management.")
+            recommendations.append(
+                f"{leak_count} commands show potential memory leaks. Review object lifecycle management."
+            )
 
         if not recommendations:
             recommendations.append("No significant performance issues detected. System is running efficiently.")
@@ -665,7 +689,7 @@ class PerformanceMonitor:
         collected = gc.collect()
 
         # Clear internal caches if available
-        if hasattr(sys, 'intern'):
+        if hasattr(sys, "intern"):
             # Python string interning cleanup (limited effect)
             pass
 
@@ -683,7 +707,7 @@ class PerformanceMonitor:
                 "Consider implementing object pooling for frequently created objects",
                 "Use generators and iterators to reduce memory footprint",
                 "Profile memory usage with tracemalloc for detailed analysis",
-            ]
+            ],
         }
 
     def get_performance_report(self) -> dict[str, Any]:
@@ -704,10 +728,12 @@ class PerformanceMonitor:
             "memory_profile": memory_profile,
             "optimization_summary": {
                 "total_execution_time": stats.get("total_execution_time", 0),
-                "average_memory_usage_mb": stats.get("resource_usage", {}).get("memory_usage", {}).get("avg_change_mb", 0),
+                "average_memory_usage_mb": stats.get("resource_usage", {})
+                .get("memory_usage", {})
+                .get("avg_change_mb", 0),
                 "commands_with_issues": len([m for m in self.metrics if not m.success or m.memory_leaks_detected]),
                 "overall_health_score": self._calculate_health_score(),
-            }
+            },
         }
 
     def _calculate_health_score(self) -> float:
@@ -756,7 +782,7 @@ def performance_monitor(command_name: str | None = None, metadata: dict[str, Any
                 "kwargs_count": len(kwargs),
                 "thread_id": threading.current_thread().ident,
                 "process_id": os.getpid(),
-                **(metadata or {})
+                **(metadata or {}),
             }
 
             monitor.start_monitoring(cmd_name, func_metadata)
@@ -777,6 +803,7 @@ def performance_monitor(command_name: str | None = None, metadata: dict[str, Any
 
 def profile_memory(func: Callable) -> Callable:
     """Decorator specifically for memory profiling of functions."""
+
     @functools.wraps(func)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
         if not tracemalloc.is_tracing():
@@ -868,10 +895,10 @@ def get_system_resource_usage() -> dict[str, Any]:
             "memory_rss_mb": memory_info.rss / 1024 / 1024,
             "memory_vms_mb": memory_info.vms / 1024 / 1024,
             "thread_count": process.num_threads(),
-            "file_descriptors": process.num_fds() if hasattr(process, 'num_fds') else len(process.open_files()),
+            "file_descriptors": process.num_fds() if hasattr(process, "num_fds") else len(process.open_files()),
             "system_cpu_percent": psutil.cpu_percent(),
             "system_memory_percent": psutil.virtual_memory().percent,
-            "system_disk_usage_percent": psutil.disk_usage('/').percent,
+            "system_disk_usage_percent": psutil.disk_usage("/").percent,
         }
     except Exception as e:
         return {"error": f"Failed to get system resource usage: {e}"}
